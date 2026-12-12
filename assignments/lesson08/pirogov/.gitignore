@@ -1,0 +1,7 @@
+/build/
+/config.json
+/deck.json
+/deck.json.tmp
+/cards.txt
+/models/
+__pycache__/

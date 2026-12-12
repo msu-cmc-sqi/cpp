@@ -1,0 +1,6 @@
+{
+  "port": 8098,
+  "model": "note-cards",
+  "timeout_seconds": 90,
+  "deck": "deck.json"
+}
