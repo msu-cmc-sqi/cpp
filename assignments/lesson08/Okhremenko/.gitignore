@@ -1,0 +1,7 @@
+state*.json*
+models/
+tools/
+out/
+report.md
+*.exe
+*.dll
