@@ -13,11 +13,18 @@ brew install cmake nlohmann-json
 cmake -S . -B build
 cmake --build build
 ./build/minutes --help
-./build/minutes check examples/meeting.txt examples/draft.json
-./build/minutes export examples/meeting.txt examples/draft.json > protocol.md
+cp examples/draft.json build/draft.json
+./build/minutes check examples/meeting.txt build/draft.json
+./build/minutes review examples/meeting.txt build/draft.json
+./build/minutes edit examples/meeting.txt build/draft.json 3 examples/edit-task.json
+./build/minutes export examples/meeting.txt build/draft.json build/protocol.md
 ```
 
-В примере пятница помечена как прежний срок, понедельник представлен как итоговое решение, а исполнитель проверки цифр остаётся неизвестным. Чтобы проверить ручную правку, скопируйте черновик, измените нужную запись в JSON и передайте путь к копии в команды `check` и `export`. Поле `replaced_by` указывает на номер записи, а массив `references` содержит номера реплик.
+В примере пятница помечена как прежний срок, понедельник представлен как итоговое решение, а исполнитель проверки цифр остаётся неизвестным. `review` показывает записи и цитирует основания. `edit` применяет поля из JSON-объекта к указанной записи. Например, `examples/edit-task.json` меняет текст задачи № 3.
+
+`references` содержит номера реплик, подтверждающих запись. Дополнительные поля `assignee_reference`, `due_reference` и `status_reference` указывают на конкретную реплику для исполнителя, срока или статуса решения. Эти поля можно пропустить или заполнить `null`. При изменении значения старое основание сбрасывается, если в правке не указана ссылка. `replaced_by` указывает на номер записи, которая заменила исходное решение.
+
+Команды `edit`, `extract` и `export` проверяют данные до записи. Если есть выходной путь, файл заменяется после полной записи временного файла в том же каталоге. Без выходного пути `extract` и `export` пишут в stdout.
 
 ## Извлечение через локальную модель
 
@@ -34,12 +41,18 @@ llama-server -m models/qwen2.5-1.5b-instruct-q4_k_m.gguf \
   --alias minutes-model --host 127.0.0.1 --port 8080 -ngl 0 -c 4096
 ```
 
-Во втором терминале проверьте готовность сервера. Для прогона выберите новое имя файла черновика, поскольку перенаправление оболочки открывает файл до запуска программы.
+Во втором терминале проверьте готовность сервера и сгенерируйте черновик.
 
 ```sh
 curl -fsS http://127.0.0.1:8080/health
-./build/minutes extract examples/meeting.txt config.example.json > generated-draft.json &&
-  ./build/minutes export examples/meeting.txt generated-draft.json > protocol.md
+./build/minutes extract examples/meeting.txt config.example.json build/generated-draft.json &&
+  ./build/minutes review examples/meeting.txt build/generated-draft.json
+```
+
+После просмотра и правок экспортируйте черновик:
+
+```sh
+./build/minutes export examples/meeting.txt build/generated-draft.json build/protocol.md
 ```
 
 В конфигурации `port` и `model` соответствуют порту и псевдониму сервера. `timeout_seconds` ограничивает время HTTP-запроса. Для остановки сервера нажмите Ctrl+C в первом терминале. API запроса описан в [документации llama-server](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md#post-v1chatcompletions-openai-compatible-chat-completions-api).

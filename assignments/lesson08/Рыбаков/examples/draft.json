@@ -1,8 +1,8 @@
 {
   "records": [
-    {"id": 1, "type": "decision", "status": "replaced", "text": "Выпустить отчёт в пятницу", "references": [1], "replaced_by": 2},
+    {"id": 1, "type": "decision", "status": "replaced", "text": "Выпустить отчёт в пятницу", "references": [1], "replaced_by": 2, "status_reference": 3},
     {"id": 2, "type": "decision", "status": "active", "text": "Выпустить отчёт в понедельник", "references": [3], "replaced_by": null},
-    {"id": 3, "type": "task", "status": "active", "text": "Проверить цифры", "assignee": null, "due": "до выпуска", "references": [4], "replaced_by": null},
+    {"id": 3, "type": "task", "status": "active", "text": "Проверить цифры", "assignee": null, "due": "до выпуска", "due_reference": 4, "references": [4], "replaced_by": null},
     {"id": 4, "type": "question", "status": "active", "text": "Где опубликовать отчёт?", "references": [5], "replaced_by": null}
   ]
 }
