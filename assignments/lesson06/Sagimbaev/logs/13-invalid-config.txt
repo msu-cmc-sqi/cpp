@@ -1,0 +1,5 @@
+COMMAND: local_chat.exe build-chat/invalid-config.json (server_url=http://)
+STDOUT:
+STDERR:
+Error: server_url requires a host and no whitespace, query or fragment
+EXIT: 1

@@ -1,0 +1,13 @@
+Test project D:/Prak_Sagimbaev_Timur_323/assignments/lesson06/Sagimbaev/build-chat
+    Start 1: chat_logic
+1/1 Test #1: chat_logic .......................***Failed    0.17 sec
+Check failed
+
+
+0% tests passed, 1 tests failed out of 1
+
+Total Test time (real) =   0.23 sec
+
+The following tests FAILED:
+	  1 - chat_logic (Failed)
+Errors while running CTest

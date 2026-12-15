@@ -1,0 +1,7 @@
+Test project D:/Prak_Sagimbaev_Timur_323/assignments/lesson06/Sagimbaev/build-chat
+    Start 1: chat_logic
+1/1 Test #1: chat_logic .......................   Passed    0.29 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.30 sec
