@@ -1,12 +1,22 @@
 # Локальный запуск на macOS
 
-Проверенные инструменты — macOS 26.5.1 на Apple M4 с 16 ГБ RAM, AppleClang 21.0.0, CMake 4.2.3, nlohmann-json 3.12.0, libcurl из SDK macOS и llama.cpp 1.1.1. Команды Homebrew устанавливают доступные версии формул. Для повторения измерений сверяйте версии с указанными выше.
+Проверенная конфигурация — macOS 26.5.1 на Apple M4 с 16 ГБ RAM, AppleClang 21.0.0, CMake 4.2.3, nlohmann-json 3.12.0, libcurl из SDK macOS и llama.cpp 1.1.1. Для воспроизведения используйте машину с 16 ГБ RAM и от 4 ГБ свободного места для модели, приложения и артефактов, сверх установленной среды разработки. На проверенной машине максимум RSS сервера при тестировании составил 5,17 ГиБ. Минимальный объём памяти на меньших машинах не измеряли. Для контрольного скрипта нужен Python 3.
+
+На чистом Mac установите Xcode Command Line Tools командой `xcode-select --install` и [Homebrew](https://brew.sh/). Системный компилятор и libcurl берутся из Command Line Tools. Для установки указанных версий формул используйте команды Homebrew:
 
 ```sh
-brew install cmake nlohmann-json llama.cpp
+brew version-install cmake 4.2.3
+brew version-install nlohmann-json 3.12.0
+brew version-install llama.cpp 1.1.1
+```
+
+Команда `version-install` извлекает заданную версию в личный локальный tap по [инструкции Homebrew](https://docs.brew.sh/Manpage#version-install-formulaversion-version). На проверенной машине использовались уже установленные бутылки этих версий. Установка через извлечение формул с нуля не проверялась. Если Homebrew уже предлагает нужные версии напрямую, можно использовать `brew install cmake nlohmann-json llama.cpp` и сверить их командой `brew list --versions cmake nlohmann-json llama.cpp`.
+
+```sh
 cmake -S . -B build
 cmake --build build
 ctest --test-dir build --output-on-failure
+cp config.example.json build/config.json
 ```
 
 ## Qwen3‑4B‑Instruct‑2507
@@ -23,20 +33,25 @@ shasum -a 256 models/Qwen3-4B-Instruct-2507-Q4_K_M.gguf
 Ожидаемая сумма — `3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597`.
 
 ```sh
-llama-server -m models/Qwen3-4B-Instruct-2507-Q4_K_M.gguf \
-  --alias minutes-model --host 127.0.0.1 --port 8080 -ngl 0 -c 4096
+sh scripts/run_server.sh
 ```
 
 После загрузки в отдельном терминале проверьте готовность и извлеките черновик:
 
 ```sh
 curl -fsS http://127.0.0.1:8080/health
-./build/minutes extract examples/meeting.txt config.example.json build/qwen3-draft.json
+./build/minutes extract examples/meeting.txt build/config.json build/qwen3-draft.json
 ./build/minutes review examples/meeting.txt build/qwen3-draft.json
 ./build/minutes export examples/meeting.txt build/qwen3-draft.json build/qwen3-protocol.md
 ```
 
-При занятом порте можно указать другой в `--port` и в поле `port` копии конфигурации. Поле `model` должно совпадать с `--alias`. Поле `timeout_seconds` задаёт таймаут HTTP-запроса. Если `/health` отвечает HTTP 503 сразу после старта, дождитесь загрузки. Остановить сервер можно через Ctrl+C. Для нового демо укажите новый путь к черновику в `build/`.
+Скрипт запускает CPU-режим с `-ngl 0 -c 4096 -t 4`, слушает только `127.0.0.1` и использует псевдоним `minutes-model`. Путь к модели можно указать первым аргументом, порт — вторым. Относительные пути вычисляются от текущего каталога. Команды рассчитаны на запуск из корня проекта.
+
+- Если порт занят, передайте другой порт скрипту и измените поле `port` в `build/config.json`. Поле `model` должно совпадать с псевдонимом сервера, `timeout_seconds` задаёт таймаут запроса.
+- HTTP 503 от `/health` сразу после старта означает, что загрузка ещё идёт. Если GGUF отсутствует, скачайте его и сверьте хеш.
+- Если сервер не загружает модель из-за нехватки памяти, освободите RAM. Для проверки интерфейса без модели используйте готовый черновик из `examples/`.
+- При ошибке конфигурации проверьте JSON, порт, имя модели и таймаут. Сервер останавливается по Ctrl+C и запускается повторно той же командой.
+- Для сброса демо сгенерируйте черновик заново под новым именем в `build/` и экспортируйте новый Markdown. Исходные данные в `examples/` можно использовать повторно.
 
 ## Репетиция защиты
 
@@ -54,7 +69,7 @@ curl -fsS http://127.0.0.1:8080/health
 
 ```sh
 printf '1. Маша: Начнём.\n1. Илья: Хорошо.\n' > build/duplicate-turn.txt
-./build/minutes extract build/duplicate-turn.txt config.example.json build/invalid-draft.json
+./build/minutes extract build/duplicate-turn.txt build/config.json build/invalid-draft.json
 ```
 
 Ожидается сообщение «Повтор номера реплики 1», код возврата 1 и отсутствие нового черновика.
