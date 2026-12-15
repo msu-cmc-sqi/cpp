@@ -43,3 +43,12 @@ curl -fsS http://127.0.0.1:8080/health
 ```
 
 В конфигурации `port` и `model` соответствуют порту и псевдониму сервера. `timeout_seconds` ограничивает время HTTP-запроса. Для остановки сервера нажмите Ctrl+C в первом терминале. API запроса описан в [документации llama-server](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md#post-v1chatcompletions-openai-compatible-chat-completions-api).
+
+## Проверки
+
+```sh
+ctest --test-dir build --output-on-failure
+python3 scripts/run_control_cases.py
+```
+
+Контрольный прогон требует запущенного локального сервера. Отчёт сохраняется в `build/control-results.json`. Статус `review` означает, что приложение вернуло проверяемый JSON, который ещё нужно сравнить с ожидаемым смыслом. Результаты ручной проверки есть в [отчёте о тестировании](docs/TESTING.md).
