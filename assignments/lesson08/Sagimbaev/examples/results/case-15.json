@@ -1,0 +1,36 @@
+{
+  "elapsed_ms": 1686.1871,
+  "evidence": [
+    {
+      "line_end": 2,
+      "line_start": 2,
+      "path": "support.md",
+      "quote": "Support hours are 10:00 to 18:00, Monday to Friday.",
+      "source_id": 3
+    }
+  ],
+  "fingerprints": {
+    "backups.txt": "3b772dd126ab59d:99",
+    "build.md": "fc61da942d6a3e4b:188",
+    "security.md": "2ec0b5da030bce29:c4",
+    "support.md": "2911e710c546d02f:d9",
+    "usage.md": "54f6028bbc73819:17d"
+  },
+  "model": "folder-model",
+  "question": "What are the support prices?",
+  "reason": "verified_quotes",
+  "retrieved": [
+    {
+      "path": "support.md",
+      "score": 2.3491402903116416,
+      "source_id": 3
+    }
+  ],
+  "status": "answered",
+  "usage": {
+    "completion_tokens": 35,
+    "prompt_tokens": 320,
+    "total_tokens": 355
+  },
+  "version": 1
+}

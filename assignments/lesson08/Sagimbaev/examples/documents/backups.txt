@@ -1,0 +1,5 @@
+Backup policy
+Backups are stored in data/backups.
+Backup retention is 7 days.
+Run the backup job every evening.
+Backup files are kept on the local disk.

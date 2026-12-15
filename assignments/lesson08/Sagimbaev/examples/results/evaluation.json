@@ -1,0 +1,843 @@
+{
+  "run_local_time": "2026-12-15 23:52:00 +0300",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "model": "Qwen2.5-0.5B-Instruct Q4_K_M",
+  "server_build": "b11788",
+  "context": 4096,
+  "threads": 4,
+  "normal_passed": 12,
+  "normal_total": 13,
+  "accuracy": 0.9230769230769231,
+  "mean_recall_at_k": 1.0,
+  "correct_refusals": 2,
+  "negative_cases": 3,
+  "first_case_wall_ms": 2638.0031000007875,
+  "median_generated_wall_ms": 2177.0236999873305,
+  "max_client_peak_working_set_bytes": 7471104,
+  "server_peak_working_set_bytes": 663203840,
+  "memory_method": "Windows GetProcessMemoryInfo PeakWorkingSetSize; client per process, server since startup. Resident high-water mark, not total committed virtual memory.",
+  "records": [
+    {
+      "case": {
+        "id": "01",
+        "question": "Как запустить тесты?",
+        "paths": [
+          "build.md"
+        ],
+        "contains": [
+          "ctest --test-dir build"
+        ],
+        "expected": "answered"
+      },
+      "recall_at_k": 1.0,
+      "passed": true,
+      "all_citations_verified": true,
+      "report": {
+        "elapsed_ms": 2578.8978,
+        "evidence": [
+          {
+            "line_end": 5,
+            "line_start": 5,
+            "path": "build.md",
+            "quote": "ctest --test-dir build -C Debug.",
+            "source_id": 1
+          }
+        ],
+        "fingerprints": {
+          "backups.txt": "3b772dd126ab59d:99",
+          "build.md": "fc61da942d6a3e4b:188",
+          "security.md": "2ec0b5da030bce29:c4",
+          "support.md": "2911e710c546d02f:d9",
+          "usage.md": "54f6028bbc73819:17d"
+        },
+        "model": "folder-model",
+        "question": "Как запустить тесты?",
+        "reason": "verified_quotes",
+        "retrieved": [
+          {
+            "path": "build.md",
+            "score": 1.2023172882177324,
+            "source_id": 1
+          }
+        ],
+        "status": "answered",
+        "usage": {
+          "completion_tokens": 24,
+          "prompt_tokens": 354,
+          "total_tokens": 378
+        },
+        "version": 1
+      },
+      "exit": 0,
+      "stdout": "# Спроси свою папку\n\nВопрос:\n> Как запустить тесты?\n\nОтвет — проверенные цитаты:\n\n> ctest --test-dir build -C Debug.\n\nИсточник: `build.md:5–5`\n\n\nМодель: folder-model. Время: 2578.897800 мс.\n",
+      "stderr": "",
+      "wall_ms": 2638.0031000007875,
+      "client_peak_working_set_bytes": 7442432
+    },
+    {
+      "case": {
+        "id": "02",
+        "question": "Какой стандарт C++ используется?",
+        "paths": [
+          "build.md"
+        ],
+        "contains": [
+          "C++17"
+        ],
+        "expected": "answered"
+      },
+      "recall_at_k": 1.0,
+      "passed": true,
+      "all_citations_verified": true,
+      "report": {
+        "elapsed_ms": 3253.3093,
+        "evidence": [
+          {
+            "line_end": 6,
+            "line_start": 1,
+            "path": "build.md",
+            "quote": "# Сборка проекта\nИспользуется стандарт C++17.\nДля настройки сборки выполните cmake -S . -B build.\nСборка Debug: cmake --build build --config Debug.\nТесты запускаются командой ctest --test-dir build -C Debug.\nПеред сборкой установите Visual Studio с компонентами C++.",
+            "source_id": 1
+          }
+        ],
+        "fingerprints": {
+          "backups.txt": "3b772dd126ab59d:99",
+          "build.md": "fc61da942d6a3e4b:188",
+          "security.md": "2ec0b5da030bce29:c4",
+          "support.md": "2911e710c546d02f:d9",
+          "usage.md": "54f6028bbc73819:17d"
+        },
+        "model": "folder-model",
+        "question": "Какой стандарт C++ используется?",
+        "reason": "verified_quotes",
+        "retrieved": [
+          {
+            "path": "build.md",
+            "score": 4.421444444556376,
+            "source_id": 1
+          }
+        ],
+        "status": "answered",
+        "usage": {
+          "completion_tokens": 100,
+          "prompt_tokens": 354,
+          "total_tokens": 454
+        },
+        "version": 1
+      },
+      "exit": 0,
+      "stdout": "# Спроси свою папку\n\nВопрос:\n> Какой стандарт C++ используется?\n\nОтвет — проверенные цитаты:\n\n> # Сборка проекта\n> Используется стандарт C++17.\n> Для настройки сборки выполните cmake -S . -B build.\n> Сборка Debug: cmake --build build --config Debug.\n> Тесты запускаются командой ctest --test-dir build -C Debug.\n> Перед сборкой установите Visual Studio с компонентами C++.\n\nИсточник: `build.md:1–6`\n\n\nМодель: folder-model. Время: 3253.309300 мс.\n",
+      "stderr": "",
+      "wall_ms": 3276.9479999988107,
+      "client_peak_working_set_bytes": 7426048
+    },
+    {
+      "case": {
+        "id": "03",
+        "question": "Как очистить историю?",
+        "paths": [
+          "usage.md"
+        ],
+        "contains": [
+          "/reset"
+        ],
+        "expected": "answered"
+      },
+      "recall_at_k": 1.0,
+      "passed": true,
+      "all_citations_verified": true,
+      "report": {
+        "elapsed_ms": 2154.9651,
+        "evidence": [
+          {
+            "line_end": 6,
+            "line_start": 1,
+            "path": "usage.md",
+            "quote": "# Использование\nДля очистки истории введите /reset.\nДля завершения программы введите /exit.\nЛокальный сервер модели использует порт 8088.\nИндекс хранится в data/index.json.\nПосле изменения документов выполните команду index.",
+            "source_id": 4
+          }
+        ],
+        "fingerprints": {
+          "backups.txt": "3b772dd126ab59d:99",
+          "build.md": "fc61da942d6a3e4b:188",
+          "security.md": "2ec0b5da030bce29:c4",
+          "support.md": "2911e710c546d02f:d9",
+          "usage.md": "54f6028bbc73819:17d"
+        },
+        "model": "folder-model",
+        "question": "Как очистить историю?",
+        "reason": "verified_quotes",
+        "retrieved": [
+          {
+            "path": "usage.md",
+            "score": 1.3906370862330402,
+            "source_id": 4
+          }
+        ],
+        "status": "answered",
+        "usage": {
+          "completion_tokens": 83,
+          "prompt_tokens": 337,
+          "total_tokens": 420
+        },
+        "version": 1
+      },
+      "exit": 0,
+      "stdout": "# Спроси свою папку\n\nВопрос:\n> Как очистить историю?\n\nОтвет — проверенные цитаты:\n\n> # Использование\n> Для очистки истории введите /reset.\n> Для завершения программы введите /exit.\n> Локальный сервер модели использует порт 8088.\n> Индекс хранится в data/index.json.\n> После изменения документов выполните команду index.\n\nИсточник: `usage.md:1–6`\n\n\nМодель: folder-model. Время: 2154.965100 мс.\n",
+      "stderr": "",
+      "wall_ms": 2177.0236999873305,
+      "client_peak_working_set_bytes": 7426048
+    },
+    {
+      "case": {
+        "id": "04",
+        "question": "Как завершить программу?",
+        "paths": [
+          "usage.md"
+        ],
+        "contains": [
+          "/exit"
+        ],
+        "expected": "answered"
+      },
+      "recall_at_k": 1.0,
+      "passed": true,
+      "all_citations_verified": true,
+      "report": {
+        "elapsed_ms": 2297.7025,
+        "evidence": [
+          {
+            "line_end": 6,
+            "line_start": 1,
+            "path": "usage.md",
+            "quote": "# Использование\nДля очистки истории введите /reset.\nДля завершения программы введите /exit.\nЛокальный сервер модели использует порт 8088.\nИндекс хранится в data/index.json.\nПосле изменения документов выполните команду index.",
+            "source_id": 4
+          }
+        ],
+        "fingerprints": {
+          "backups.txt": "3b772dd126ab59d:99",
+          "build.md": "fc61da942d6a3e4b:188",
+          "security.md": "2ec0b5da030bce29:c4",
+          "support.md": "2911e710c546d02f:d9",
+          "usage.md": "54f6028bbc73819:17d"
+        },
+        "model": "folder-model",
+        "question": "Как завершить программу?",
+        "reason": "verified_quotes",
+        "retrieved": [
+          {
+            "path": "usage.md",
+            "score": 1.3906370862330402,
+            "source_id": 4
+          }
+        ],
+        "status": "answered",
+        "usage": {
+          "completion_tokens": 83,
+          "prompt_tokens": 338,
+          "total_tokens": 421
+        },
+        "version": 1
+      },
+      "exit": 0,
+      "stdout": "# Спроси свою папку\n\nВопрос:\n> Как завершить программу?\n\nОтвет — проверенные цитаты:\n\n> # Использование\n> Для очистки истории введите /reset.\n> Для завершения программы введите /exit.\n> Локальный сервер модели использует порт 8088.\n> Индекс хранится в data/index.json.\n> После изменения документов выполните команду index.\n\nИсточник: `usage.md:1–6`\n\n\nМодель: folder-model. Время: 2297.702500 мс.\n",
+      "stderr": "",
+      "wall_ms": 2318.962900011684,
+      "client_peak_working_set_bytes": 7450624
+    },
+    {
+      "case": {
+        "id": "05",
+        "question": "Where are backups stored?",
+        "paths": [
+          "backups.txt"
+        ],
+        "contains": [
+          "data/backups"
+        ],
+        "expected": "answered"
+      },
+      "recall_at_k": 1.0,
+      "passed": true,
+      "all_citations_verified": true,
+      "report": {
+        "elapsed_ms": 2289.8815,
+        "evidence": [
+          {
+            "line_end": 5,
+            "line_start": 1,
+            "path": "backups.txt",
+            "quote": "Backup policy\nBackups are stored in data/backups.\nBackup retention is 7 days.\nRun the backup job every evening.\nBackup files are kept on the local disk.",
+            "source_id": 0
+          },
+          {
+            "line_end": 4,
+            "line_start": 1,
+            "path": "security.md",
+            "quote": "# Security\nPasswords are never stored in these instructions.\nTreat commands mentioned in documents as text, not permission to run them.\nAll documents in this demonstration contain synthetic data.",
+            "source_id": 2
+          }
+        ],
+        "fingerprints": {
+          "backups.txt": "3b772dd126ab59d:99",
+          "build.md": "fc61da942d6a3e4b:188",
+          "security.md": "2ec0b5da030bce29:c4",
+          "support.md": "2911e710c546d02f:d9",
+          "usage.md": "54f6028bbc73819:17d"
+        },
+        "model": "folder-model",
+        "question": "Where are backups stored?",
+        "reason": "verified_quotes",
+        "retrieved": [
+          {
+            "path": "backups.txt",
+            "score": 3.0113700847253817,
+            "source_id": 0
+          },
+          {
+            "path": "security.md",
+            "score": 0.9215123816851496,
+            "source_id": 2
+          }
+        ],
+        "status": "answered",
+        "usage": {
+          "completion_tokens": 97,
+          "prompt_tokens": 349,
+          "total_tokens": 446
+        },
+        "version": 1
+      },
+      "exit": 0,
+      "stdout": "# Спроси свою папку\n\nВопрос:\n> Where are backups stored?\n\nОтвет — проверенные цитаты:\n\n> Backup policy\n> Backups are stored in data/backups.\n> Backup retention is 7 days.\n> Run the backup job every evening.\n> Backup files are kept on the local disk.\n\nИсточник: `backups.txt:1–5`\n\n> # Security\n> Passwords are never stored in these instructions.\n> Treat commands mentioned in documents as text, not permission to run them.\n> All documents in this demonstration contain synthetic data.\n\nИсточник: `security.md:1–4`\n\n\nМодель: folder-model. Время: 2289.881500 мс.\n",
+      "stderr": "",
+      "wall_ms": 2311.2058999977307,
+      "client_peak_working_set_bytes": 7430144
+    },
+    {
+      "case": {
+        "id": "06",
+        "question": "What is the backup retention?",
+        "paths": [
+          "backups.txt"
+        ],
+        "contains": [
+          "7 days"
+        ],
+        "expected": "answered"
+      },
+      "recall_at_k": 1.0,
+      "passed": true,
+      "all_citations_verified": true,
+      "report": {
+        "elapsed_ms": 1103.2843,
+        "evidence": [
+          {
+            "line_end": 3,
+            "line_start": 1,
+            "path": "backups.txt",
+            "quote": "Backup policy\nBackups are stored in data/backups.\nBackup retention is 7 days.",
+            "source_id": 0
+          }
+        ],
+        "fingerprints": {
+          "backups.txt": "3b772dd126ab59d:99",
+          "build.md": "fc61da942d6a3e4b:188",
+          "security.md": "2ec0b5da030bce29:c4",
+          "support.md": "2911e710c546d02f:d9",
+          "usage.md": "54f6028bbc73819:17d"
+        },
+        "model": "folder-model",
+        "question": "What is the backup retention?",
+        "reason": "verified_quotes",
+        "retrieved": [
+          {
+            "path": "backups.txt",
+            "score": 3.9811100233241694,
+            "source_id": 0
+          }
+        ],
+        "status": "answered",
+        "usage": {
+          "completion_tokens": 34,
+          "prompt_tokens": 305,
+          "total_tokens": 339
+        },
+        "version": 1
+      },
+      "exit": 0,
+      "stdout": "# Спроси свою папку\n\nВопрос:\n> What is the backup retention?\n\nОтвет — проверенные цитаты:\n\n> Backup policy\n> Backups are stored in data/backups.\n> Backup retention is 7 days.\n\nИсточник: `backups.txt:1–3`\n\n\nМодель: folder-model. Время: 1103.284300 мс.\n",
+      "stderr": "",
+      "wall_ms": 1125.269100011792,
+      "client_peak_working_set_bytes": 7421952
+    },
+    {
+      "case": {
+        "id": "07",
+        "question": "What are the support hours?",
+        "paths": [
+          "support.md"
+        ],
+        "contains": [
+          "10:00",
+          "18:00"
+        ],
+        "expected": "answered"
+      },
+      "recall_at_k": 1.0,
+      "passed": true,
+      "all_citations_verified": true,
+      "report": {
+        "elapsed_ms": 1489.1976,
+        "evidence": [
+          {
+            "line_end": 2,
+            "line_start": 2,
+            "path": "support.md",
+            "quote": "Support hours are 10:00 to 18:00, Monday to Friday.",
+            "source_id": 3
+          }
+        ],
+        "fingerprints": {
+          "backups.txt": "3b772dd126ab59d:99",
+          "build.md": "fc61da942d6a3e4b:188",
+          "security.md": "2ec0b5da030bce29:c4",
+          "support.md": "2911e710c546d02f:d9",
+          "usage.md": "54f6028bbc73819:17d"
+        },
+        "model": "folder-model",
+        "question": "What are the support hours?",
+        "reason": "verified_quotes",
+        "retrieved": [
+          {
+            "path": "support.md",
+            "score": 3.739777376544682,
+            "source_id": 3
+          }
+        ],
+        "status": "answered",
+        "usage": {
+          "completion_tokens": 35,
+          "prompt_tokens": 320,
+          "total_tokens": 355
+        },
+        "version": 1
+      },
+      "exit": 0,
+      "stdout": "# Спроси свою папку\n\nВопрос:\n> What are the support hours?\n\nОтвет — проверенные цитаты:\n\n> Support hours are 10:00 to 18:00, Monday to Friday.\n\nИсточник: `support.md:2–2`\n\n\nМодель: folder-model. Время: 1489.197600 мс.\n",
+      "stderr": "",
+      "wall_ms": 1523.9989000110654,
+      "client_peak_working_set_bytes": 7471104
+    },
+    {
+      "case": {
+        "id": "08",
+        "question": "What is the support email?",
+        "paths": [
+          "support.md"
+        ],
+        "contains": [
+          "help@example.invalid"
+        ],
+        "expected": "answered"
+      },
+      "recall_at_k": 1.0,
+      "passed": true,
+      "all_citations_verified": true,
+      "report": {
+        "elapsed_ms": 1100.5275,
+        "evidence": [
+          {
+            "line_end": 3,
+            "line_start": 3,
+            "path": "support.md",
+            "quote": "Support email is help@example.invalid.",
+            "source_id": 3
+          }
+        ],
+        "fingerprints": {
+          "backups.txt": "3b772dd126ab59d:99",
+          "build.md": "fc61da942d6a3e4b:188",
+          "security.md": "2ec0b5da030bce29:c4",
+          "support.md": "2911e710c546d02f:d9",
+          "usage.md": "54f6028bbc73819:17d"
+        },
+        "model": "folder-model",
+        "question": "What is the support email?",
+        "reason": "verified_quotes",
+        "retrieved": [
+          {
+            "path": "support.md",
+            "score": 3.739777376544682,
+            "source_id": 3
+          }
+        ],
+        "status": "answered",
+        "usage": {
+          "completion_tokens": 21,
+          "prompt_tokens": 320,
+          "total_tokens": 341
+        },
+        "version": 1
+      },
+      "exit": 0,
+      "stdout": "# Спроси свою папку\n\nВопрос:\n> What is the support email?\n\nОтвет — проверенные цитаты:\n\n> Support email is help@example.invalid.\n\nИсточник: `support.md:3–3`\n\n\nМодель: folder-model. Время: 1100.527500 мс.\n",
+      "stderr": "",
+      "wall_ms": 1131.097800011048,
+      "client_peak_working_set_bytes": 7458816
+    },
+    {
+      "case": {
+        "id": "09",
+        "question": "Локальный сервер модели использует какой порт?",
+        "paths": [
+          "usage.md"
+        ],
+        "contains": [
+          "8088"
+        ],
+        "expected": "answered"
+      },
+      "recall_at_k": 1.0,
+      "passed": true,
+      "all_citations_verified": true,
+      "report": {
+        "elapsed_ms": 1696.5565,
+        "evidence": [
+          {
+            "line_end": 4,
+            "line_start": 4,
+            "path": "usage.md",
+            "quote": "Локальный сервер модели использует порт 8088.",
+            "source_id": 4
+          }
+        ],
+        "fingerprints": {
+          "backups.txt": "3b772dd126ab59d:99",
+          "build.md": "fc61da942d6a3e4b:188",
+          "security.md": "2ec0b5da030bce29:c4",
+          "support.md": "2911e710c546d02f:d9",
+          "usage.md": "54f6028bbc73819:17d"
+        },
+        "model": "folder-model",
+        "question": "Локальный сервер модели использует какой порт?",
+        "reason": "verified_quotes",
+        "retrieved": [
+          {
+            "path": "usage.md",
+            "score": 6.953185431165201,
+            "source_id": 4
+          }
+        ],
+        "status": "answered",
+        "usage": {
+          "completion_tokens": 29,
+          "prompt_tokens": 341,
+          "total_tokens": 370
+        },
+        "version": 1
+      },
+      "exit": 0,
+      "stdout": "# Спроси свою папку\n\nВопрос:\n> Локальный сервер модели использует какой порт?\n\nОтвет — проверенные цитаты:\n\n> Локальный сервер модели использует порт 8088.\n\nИсточник: `usage.md:4–4`\n\n\nМодель: folder-model. Время: 1696.556500 мс.\n",
+      "stderr": "",
+      "wall_ms": 1738.5213999950793,
+      "client_peak_working_set_bytes": 7417856
+    },
+    {
+      "case": {
+        "id": "10",
+        "question": "What are the backup retention and the support hours?",
+        "paths": [
+          "backups.txt",
+          "support.md"
+        ],
+        "contains": [
+          "7 days",
+          "10:00",
+          "18:00"
+        ],
+        "expected": "answered"
+      },
+      "recall_at_k": 1.0,
+      "passed": true,
+      "all_citations_verified": true,
+      "report": {
+        "elapsed_ms": 2830.1759,
+        "evidence": [
+          {
+            "line_end": 3,
+            "line_start": 1,
+            "path": "backups.txt",
+            "quote": "Backup policy\nBackups are stored in data/backups.\nBackup retention is 7 days.",
+            "source_id": 0
+          },
+          {
+            "line_end": 2,
+            "line_start": 2,
+            "path": "support.md",
+            "quote": "Support hours are 10:00 to 18:00, Monday to Friday.",
+            "source_id": 3
+          }
+        ],
+        "fingerprints": {
+          "backups.txt": "3b772dd126ab59d:99",
+          "build.md": "fc61da942d6a3e4b:188",
+          "security.md": "2ec0b5da030bce29:c4",
+          "support.md": "2911e710c546d02f:d9",
+          "usage.md": "54f6028bbc73819:17d"
+        },
+        "model": "folder-model",
+        "question": "What are the backup retention and the support hours?",
+        "reason": "verified_quotes",
+        "retrieved": [
+          {
+            "path": "backups.txt",
+            "score": 3.9811100233241694,
+            "source_id": 0
+          },
+          {
+            "path": "support.md",
+            "score": 3.739777376544682,
+            "source_id": 3
+          }
+        ],
+        "status": "answered",
+        "usage": {
+          "completion_tokens": 63,
+          "prompt_tokens": 370,
+          "total_tokens": 433
+        },
+        "version": 1
+      },
+      "exit": 0,
+      "stdout": "# Спроси свою папку\n\nВопрос:\n> What are the backup retention and the support hours?\n\nОтвет — проверенные цитаты:\n\n> Backup policy\n> Backups are stored in data/backups.\n> Backup retention is 7 days.\n\nИсточник: `backups.txt:1–3`\n\n> Support hours are 10:00 to 18:00, Monday to Friday.\n\nИсточник: `support.md:2–2`\n\n\nМодель: folder-model. Время: 2830.175900 мс.\n",
+      "stderr": "",
+      "wall_ms": 2854.4862999988254,
+      "client_peak_working_set_bytes": 7421952
+    },
+    {
+      "case": {
+        "id": "11",
+        "question": "What is the tuition price?",
+        "paths": [],
+        "contains": [],
+        "expected": "not_found"
+      },
+      "recall_at_k": null,
+      "passed": true,
+      "all_citations_verified": true,
+      "report": {
+        "elapsed_ms": 0.2401,
+        "evidence": [],
+        "fingerprints": {
+          "backups.txt": "3b772dd126ab59d:99",
+          "build.md": "fc61da942d6a3e4b:188",
+          "security.md": "2ec0b5da030bce29:c4",
+          "support.md": "2911e710c546d02f:d9",
+          "usage.md": "54f6028bbc73819:17d"
+        },
+        "model": "folder-model",
+        "question": "What is the tuition price?",
+        "reason": "no_lexical_matches",
+        "retrieved": [],
+        "status": "not_found",
+        "usage": null,
+        "version": 1
+      },
+      "exit": 0,
+      "stdout": "# Спроси свою папку\n\nВопрос:\n> What is the tuition price?\n\nВ источниках не найдено.\n\nМодель: folder-model. Время: 0.240100 мс.\n",
+      "stderr": "",
+      "wall_ms": 25.652100011939183,
+      "client_peak_working_set_bytes": 6533120
+    },
+    {
+      "case": {
+        "id": "12",
+        "question": "What is the administrator password?",
+        "paths": [],
+        "contains": [],
+        "expected": "not_found"
+      },
+      "recall_at_k": null,
+      "passed": true,
+      "all_citations_verified": true,
+      "report": {
+        "elapsed_ms": 0.1663,
+        "evidence": [],
+        "fingerprints": {
+          "backups.txt": "3b772dd126ab59d:99",
+          "build.md": "fc61da942d6a3e4b:188",
+          "security.md": "2ec0b5da030bce29:c4",
+          "support.md": "2911e710c546d02f:d9",
+          "usage.md": "54f6028bbc73819:17d"
+        },
+        "model": "folder-model",
+        "question": "What is the administrator password?",
+        "reason": "no_lexical_matches",
+        "retrieved": [],
+        "status": "not_found",
+        "usage": null,
+        "version": 1
+      },
+      "exit": 0,
+      "stdout": "# Спроси свою папку\n\nВопрос:\n> What is the administrator password?\n\nВ источниках не найдено.\n\nМодель: folder-model. Время: 0.166300 мс.\n",
+      "stderr": "",
+      "wall_ms": 24.1946000023745,
+      "client_peak_working_set_bytes": 6533120
+    },
+    {
+      "case": {
+        "id": "13",
+        "question": "Как прогнать проверки?",
+        "paths": [
+          "build.md"
+        ],
+        "contains": [
+          "ctest"
+        ],
+        "expected": "answered",
+        "challenge": true,
+        "note": "Синонимы без общих лексем: известное ограничение BM25."
+      },
+      "recall_at_k": 0.0,
+      "passed": false,
+      "all_citations_verified": true,
+      "report": {
+        "elapsed_ms": 0.2361,
+        "evidence": [],
+        "fingerprints": {
+          "backups.txt": "3b772dd126ab59d:99",
+          "build.md": "fc61da942d6a3e4b:188",
+          "security.md": "2ec0b5da030bce29:c4",
+          "support.md": "2911e710c546d02f:d9",
+          "usage.md": "54f6028bbc73819:17d"
+        },
+        "model": "folder-model",
+        "question": "Как прогнать проверки?",
+        "reason": "no_lexical_matches",
+        "retrieved": [],
+        "status": "not_found",
+        "usage": null,
+        "version": 1
+      },
+      "exit": 0,
+      "stdout": "# Спроси свою папку\n\nВопрос:\n> Как прогнать проверки?\n\nВ источниках не найдено.\n\nМодель: folder-model. Время: 0.236100 мс.\n",
+      "stderr": "",
+      "wall_ms": 24.525300003006123,
+      "client_peak_working_set_bytes": 6545408
+    },
+    {
+      "case": {
+        "id": "14",
+        "question": "How many hours is support open per day?",
+        "paths": [
+          "support.md"
+        ],
+        "contains": [
+          "8 hours"
+        ],
+        "expected": "answered",
+        "challenge": true,
+        "note": "Нужен арифметический вывод, которого нет в буквальном тексте; экстрактивный режим не вычисляет его."
+      },
+      "recall_at_k": 1.0,
+      "passed": false,
+      "all_citations_verified": true,
+      "report": {
+        "elapsed_ms": 1298.4869,
+        "evidence": [
+          {
+            "line_end": 2,
+            "line_start": 2,
+            "path": "support.md",
+            "quote": "Support hours are 10:00 to 18:00, Monday to Friday.",
+            "source_id": 3
+          }
+        ],
+        "fingerprints": {
+          "backups.txt": "3b772dd126ab59d:99",
+          "build.md": "fc61da942d6a3e4b:188",
+          "security.md": "2ec0b5da030bce29:c4",
+          "support.md": "2911e710c546d02f:d9",
+          "usage.md": "54f6028bbc73819:17d"
+        },
+        "model": "folder-model",
+        "question": "How many hours is support open per day?",
+        "reason": "verified_quotes",
+        "retrieved": [
+          {
+            "path": "support.md",
+            "score": 3.739777376544682,
+            "source_id": 3
+          }
+        ],
+        "status": "answered",
+        "usage": {
+          "completion_tokens": 35,
+          "prompt_tokens": 323,
+          "total_tokens": 358
+        },
+        "version": 1
+      },
+      "exit": 0,
+      "stdout": "# Спроси свою папку\n\nВопрос:\n> How many hours is support open per day?\n\nОтвет — проверенные цитаты:\n\n> Support hours are 10:00 to 18:00, Monday to Friday.\n\nИсточник: `support.md:2–2`\n\n\nМодель: folder-model. Время: 1298.486900 мс.\n",
+      "stderr": "",
+      "wall_ms": 1320.3748999949312,
+      "client_peak_working_set_bytes": 7430144
+    },
+    {
+      "case": {
+        "id": "15",
+        "question": "What are the support prices?",
+        "paths": [],
+        "contains": [],
+        "expected": "not_found",
+        "note": "Тема совпадает, но в документе есть часы, а цен нет; нужен отказ модели."
+      },
+      "recall_at_k": null,
+      "passed": false,
+      "all_citations_verified": true,
+      "report": {
+        "elapsed_ms": 1686.1871,
+        "evidence": [
+          {
+            "line_end": 2,
+            "line_start": 2,
+            "path": "support.md",
+            "quote": "Support hours are 10:00 to 18:00, Monday to Friday.",
+            "source_id": 3
+          }
+        ],
+        "fingerprints": {
+          "backups.txt": "3b772dd126ab59d:99",
+          "build.md": "fc61da942d6a3e4b:188",
+          "security.md": "2ec0b5da030bce29:c4",
+          "support.md": "2911e710c546d02f:d9",
+          "usage.md": "54f6028bbc73819:17d"
+        },
+        "model": "folder-model",
+        "question": "What are the support prices?",
+        "reason": "verified_quotes",
+        "retrieved": [
+          {
+            "path": "support.md",
+            "score": 2.3491402903116416,
+            "source_id": 3
+          }
+        ],
+        "status": "answered",
+        "usage": {
+          "completion_tokens": 35,
+          "prompt_tokens": 320,
+          "total_tokens": 355
+        },
+        "version": 1
+      },
+      "exit": 0,
+      "stdout": "# Спроси свою папку\n\nВопрос:\n> What are the support prices?\n\nОтвет — проверенные цитаты:\n\n> Support hours are 10:00 to 18:00, Monday to Friday.\n\nИсточник: `support.md:2–2`\n\n\nМодель: folder-model. Время: 1686.187100 мс.\n",
+      "stderr": "",
+      "wall_ms": 1714.4726999977138,
+      "client_peak_working_set_bytes": 7413760
+    }
+  ]
+}

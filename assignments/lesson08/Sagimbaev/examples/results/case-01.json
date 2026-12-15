@@ -1,0 +1,36 @@
+{
+  "elapsed_ms": 2578.8978,
+  "evidence": [
+    {
+      "line_end": 5,
+      "line_start": 5,
+      "path": "build.md",
+      "quote": "ctest --test-dir build -C Debug.",
+      "source_id": 1
+    }
+  ],
+  "fingerprints": {
+    "backups.txt": "3b772dd126ab59d:99",
+    "build.md": "fc61da942d6a3e4b:188",
+    "security.md": "2ec0b5da030bce29:c4",
+    "support.md": "2911e710c546d02f:d9",
+    "usage.md": "54f6028bbc73819:17d"
+  },
+  "model": "folder-model",
+  "question": "Как запустить тесты?",
+  "reason": "verified_quotes",
+  "retrieved": [
+    {
+      "path": "build.md",
+      "score": 1.2023172882177324,
+      "source_id": 1
+    }
+  ],
+  "status": "answered",
+  "usage": {
+    "completion_tokens": 24,
+    "prompt_tokens": 354,
+    "total_tokens": 378
+  },
+  "version": 1
+}
