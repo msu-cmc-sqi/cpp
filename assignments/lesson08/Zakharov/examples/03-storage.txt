@@ -1,0 +1,4 @@
+2026-12-01T11:00:00Z INFO storage Writing snapshot
+2026-12-01T11:00:01Z ERROR storage CAUSE: disk quota exceeded
+2026-12-01T11:00:02Z ERROR storage Snapshot write failed
+2026-12-01T11:10:00Z ERROR other Later unrelated failure

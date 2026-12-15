@@ -1,0 +1,4 @@
+2026-12-01T10:00:00Z ERROR api CAUSE: port already in use
+2026-12-01T10:00:01Z ERROR api Startup failed
+2026-12-01T10:09:59Z INFO api Starting new instance
+2026-12-01T10:10:00Z ERROR api Instance failed health check
