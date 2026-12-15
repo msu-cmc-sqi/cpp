@@ -1,0 +1,3 @@
+2026-12-01T10:00:00Z INFO cache Opening cache directory
+2026-12-01T10:00:04Z WARN cache Cache warmup took longer than expected
+2026-12-01T10:00:05Z ERROR cache Cache service did not start

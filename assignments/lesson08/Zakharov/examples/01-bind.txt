@@ -1,0 +1,7 @@
+2026-12-01T10:00:00Z INFO api Loading config
+2026-12-01T10:00:01Z DEBUG metrics Tick
+2026-12-01T10:00:02Z INFO api Binding port 8080
+2026-12-01T10:00:03Z WARN api Retry bind
+2026-12-01T10:00:04Z WARN api Retry bind
+2026-12-01T10:00:05Z ERROR api CAUSE: port 8080 already in use
+2026-12-01T10:00:06Z ERROR api Startup failed

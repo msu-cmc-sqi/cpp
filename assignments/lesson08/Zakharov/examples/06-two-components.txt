@@ -1,0 +1,4 @@
+2026-12-01T08:30:01Z INFO api Opening database session
+2026-12-01T08:30:03Z WARN db Login attempts are delayed
+2026-12-01T08:30:04Z ERROR api Database session timed out
+2026-12-01T08:30:05Z WARN unrelated Log rotation ran late
