@@ -28,6 +28,8 @@ cp examples/draft.json build/draft.json
 
 ## Извлечение через локальную модель
 
+Для демонстрации используйте Qwen3‑4B‑Instruct‑2507. [Установка и запуск Qwen3](docs/DEPLOYMENT.md). Ниже приведён запуск базовой Qwen2.5 для сравнения.
+
 Для первого прогона подойдёт Qwen2.5-1.5B-Instruct, Q4_K_M, 1,12 ГБ, Apache 2.0. [Файл модели на Hugging Face](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/blob/dd26da440ef0330c47919d1ecae0966d24022222/qwen2.5-1.5b-instruct-q4_k_m.gguf)
 
 Установите сервер, скачайте модель и запустите её на CPU.
