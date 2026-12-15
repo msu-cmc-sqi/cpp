@@ -1,0 +1,3 @@
+Windows junction check:
+Error: Reparse point is not supported: D:\Prak_Sagimbaev_Timur_323\assignments\lesson08\Sagimbaev\build\link-check-real\documents\escape
+EXIT: 1
