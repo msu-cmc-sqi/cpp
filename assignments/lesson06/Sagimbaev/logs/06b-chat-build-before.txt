@@ -1,0 +1,7 @@
+Версия MSBuild 18.4.0+6e61e96ac для .NET Framework
+
+  libcurl_object.vcxproj -> D:\Prak_Sagimbaev_Timur_323\assignments\lesson06\Sagimbaev\build-chat\_deps\curl-build\lib\libcurl_object.dir\Debug\libcurl_object.lib
+  chat_logic.vcxproj -> D:\Prak_Sagimbaev_Timur_323\assignments\lesson06\Sagimbaev\build-chat\Debug\chat_logic.lib
+  libcurl_static.vcxproj -> D:\Prak_Sagimbaev_Timur_323\assignments\lesson06\Sagimbaev\build-chat\_deps\curl-build\lib\Debug\libcurl-d.lib
+  chat_tests.vcxproj -> D:\Prak_Sagimbaev_Timur_323\assignments\lesson06\Sagimbaev\build-chat\Debug\chat_tests.exe
+  local_chat.vcxproj -> D:\Prak_Sagimbaev_Timur_323\assignments\lesson06\Sagimbaev\build-chat\Debug\local_chat.exe
