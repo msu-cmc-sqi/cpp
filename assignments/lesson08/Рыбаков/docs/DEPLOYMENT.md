@@ -44,9 +44,9 @@ sh scripts/run_server.sh
 
 ```sh
 curl -fsS http://127.0.0.1:8080/health
-./build/minutes extract examples/meeting.txt build/config.json build/qwen3-draft.json
+./build/minutes extract examples/meeting.txt --config build/config.json --output build/qwen3-draft.json
 ./build/minutes review examples/meeting.txt build/qwen3-draft.json
-./build/minutes export examples/meeting.txt build/qwen3-draft.json build/qwen3-protocol.md
+./build/minutes export examples/meeting.txt build/qwen3-draft.json --output build/qwen3-protocol.md
 ```
 
 Скрипт запускает CPU-режим с `-ngl 0 -c 4096 -t 4`, слушает только `127.0.0.1` и использует псевдоним `minutes-model`. Путь к модели можно указать первым аргументом, порт — вторым. Относительные пути вычисляются от текущего каталога. Команды рассчитаны на запуск из корня проекта.
@@ -64,7 +64,7 @@ curl -fsS http://127.0.0.1:8080/health
 ```sh
 ./build/minutes edit examples/meeting.txt build/qwen3-draft.json 1 examples/edit-status.json
 ./build/minutes check examples/meeting.txt build/qwen3-draft.json
-./build/minutes export examples/meeting.txt build/qwen3-draft.json build/qwen3-protocol.md
+./build/minutes export examples/meeting.txt build/qwen3-draft.json --output build/qwen3-protocol.md
 ```
 
 В Markdown исходное решение ссылается на реплику 1, изменение статуса — на реплику 3, а у задачи «Проверить цифры» исполнитель остаётся неизвестным. Если модель вернула другой порядок записей, используйте номер из `review`.
@@ -73,7 +73,7 @@ curl -fsS http://127.0.0.1:8080/health
 
 ```sh
 printf '1. Маша: Начнём.\n1. Илья: Хорошо.\n' > build/duplicate-turn.txt
-./build/minutes extract build/duplicate-turn.txt build/config.json build/invalid-draft.json
+./build/minutes extract build/duplicate-turn.txt --config build/config.json --output build/invalid-draft.json
 ```
 
 Ожидается сообщение «Повтор номера реплики 1», код возврата 1 и отсутствие нового черновика.

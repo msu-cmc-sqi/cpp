@@ -21,7 +21,7 @@ def run_cases(binary, config, output):
                 transcript.write_text("\n".join(case["turns"]), encoding="utf-8")
             start = perf_counter()
             result = subprocess.run(
-                [str(binary.resolve()), "extract", str(transcript), str(config)],
+                [str(binary.resolve()), "extract", str(transcript), "--config", str(config)],
                 capture_output=True, text=True, encoding="utf-8", check=False,
             )
             row = {

@@ -77,19 +77,39 @@ void output(std::string_view value, const char* destination) {
 
 int main(int argc, char** argv) {
     constexpr std::string_view help =
-        "minutes extract <стенограмма.txt> <config.json> [черновик.json]\n"
+        "minutes extract <стенограмма.txt> [--config config.json] [--output черновик.json]\n"
+        "  По умолчанию: 127.0.0.1:8080, minutes-model, таймаут 120 с.\n"
         "minutes check   <стенограмма.txt> <черновик.json>\n"
         "minutes review  <стенограмма.txt> <черновик.json>\n"
         "minutes edit    <стенограмма.txt> <черновик.json> <номер записи> <правка.json>\n"
-        "minutes export  <стенограмма.txt> <черновик.json> [протокол.md]\n";
+        "minutes export  <стенограмма.txt> <черновик.json> [--output протокол.md]\n";
     if (argc == 1 || (argc == 2 && std::string_view(argv[1]) == "--help")) {
         std::cout << help;
         return 0;
     }
     const std::string_view command = argv[1];
-    const bool optional_output = command == "extract" || command == "export";
-    const bool valid_arguments = optional_output ? argc == 4 || argc == 5 :
-        command == "edit" ? argc == 6 : (command == "check" || command == "review") && argc == 4;
+    const bool extract = command == "extract";
+    const bool export_protocol = command == "export";
+    const char* destination = nullptr;
+    const char* config_path = nullptr;
+    bool valid_arguments = command == "edit" ? argc == 6 :
+        (command == "check" || command == "review") && argc == 4;
+    if (extract || export_protocol) {
+        const int first_option = extract ? 3 : 4;
+        valid_arguments = argc >= first_option;
+        for (int i = first_option; valid_arguments && i < argc; i += 2) {
+            const std::string_view flag = argv[i];
+            if (i + 1 == argc || std::string_view(argv[i + 1]).starts_with("--")) {
+                valid_arguments = false;
+            } else if (flag == "--output" && !destination) {
+                destination = argv[i + 1];
+            } else if (extract && flag == "--config" && !config_path) {
+                config_path = argv[i + 1];
+            } else {
+                valid_arguments = false;
+            }
+        }
+    }
     if (!valid_arguments) {
         std::cerr << help;
         return 2;
@@ -98,14 +118,16 @@ int main(int argc, char** argv) {
         std::ifstream input(argv[2]);
         if (!input) throw std::runtime_error("Не удалось открыть стенограмму");
         auto transcript = read_transcript(input);
-        auto data = read_json(argv[3]);
+        const char* json_path = extract ? config_path : argv[3];
+        auto data = !json_path
+            ? json{{"port", 8080}, {"model", "minutes-model"}, {"timeout_seconds", 120}}
+            : read_json(json_path);
 
-        const char* destination = argc == 5 ? argv[4] : nullptr;
         if (destination) {
             protect_input(destination, argv[2]);
-            protect_input(destination, argv[3]);
+            if (json_path) protect_input(destination, json_path);
         }
-        if (command == "extract") {
+        if (extract) {
             data = extract_draft(transcript, data);
         } else if (command == "edit") {
             protect_input(argv[3], argv[2]);
@@ -114,7 +136,7 @@ int main(int argc, char** argv) {
         }
 
         auto draft = validate_draft(transcript, data);
-        if (command == "export") {
+        if (export_protocol) {
             output(render_protocol(transcript, draft), destination);
         } else if (command == "review") {
             output(review_draft(transcript, draft), nullptr);

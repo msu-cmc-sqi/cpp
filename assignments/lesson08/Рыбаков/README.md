@@ -17,7 +17,7 @@ cp examples/draft.json build/draft.json
 ./build/minutes check examples/meeting.txt build/draft.json
 ./build/minutes review examples/meeting.txt build/draft.json
 ./build/minutes edit examples/meeting.txt build/draft.json 3 examples/edit-task.json
-./build/minutes export examples/meeting.txt build/draft.json build/protocol.md
+./build/minutes export examples/meeting.txt build/draft.json --output build/protocol.md
 ```
 
 В примере пятница помечена как прежний срок, понедельник представлен как итоговое решение, а исполнитель проверки цифр остаётся неизвестным. `review` показывает записи и цитирует основания. `edit` применяет поля из JSON-объекта к указанной записи. Например, `examples/edit-task.json` меняет текст задачи № 3.
@@ -43,18 +43,24 @@ llama-server -m models/qwen2.5-1.5b-instruct-q4_k_m.gguf \
   --alias minutes-model --host 127.0.0.1 --port 8080 -ngl 0 -c 4096
 ```
 
-Во втором терминале проверьте готовность сервера и сгенерируйте черновик.
+Во втором терминале проверьте готовность сервера и сгенерируйте черновик. Для стандартного запуска файл конфигурации можно опустить:
+
+```sh
+./build/minutes extract examples/meeting.txt --output build/generated-draft.json
+```
+
+По умолчанию CLI использует порт 8080, псевдоним `minutes-model` и таймаут 120 секунд. Для других настроек скопируйте `config.example.json`, измените нужные поля и передайте путь к этому файлу через `--config`:
 
 ```sh
 curl -fsS http://127.0.0.1:8080/health
-./build/minutes extract examples/meeting.txt config.example.json build/generated-draft.json &&
+./build/minutes extract examples/meeting.txt --config config.example.json --output build/generated-draft.json &&
   ./build/minutes review examples/meeting.txt build/generated-draft.json
 ```
 
 После просмотра и правок экспортируйте черновик:
 
 ```sh
-./build/minutes export examples/meeting.txt build/generated-draft.json build/protocol.md
+./build/minutes export examples/meeting.txt build/generated-draft.json --output build/protocol.md
 ```
 
 В конфигурации `port` и `model` соответствуют порту и псевдониму сервера. `timeout_seconds` ограничивает время HTTP-запроса. Для остановки сервера нажмите Ctrl+C в первом терминале. API запроса описан в [документации llama-server](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md#post-v1chatcompletions-openai-compatible-chat-completions-api).
