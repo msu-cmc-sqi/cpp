@@ -1,0 +1,2 @@
+09:00:00 WARN slow DNS
+09:00:01 ERROR host not found

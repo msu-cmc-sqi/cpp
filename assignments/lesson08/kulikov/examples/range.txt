@@ -1,0 +1,4 @@
+09:00:00 ERROR early
+09:00:02 WARN low memory
+09:00:03 ERROR allocation failed
+09:00:04 ERROR late
