@@ -1,0 +1,17 @@
+{
+  "name": "navicon-case03-orderdesk",
+  "version": "1.0.0",
+  "private": true,
+  "description": "OrderDesk — пилот для Navicon AI Fest 2026, кейс 03: заказы из клиентской переписки",
+  "scripts": {
+    "test": "node src/test_logic.js && node src/test_llm_web.js && node src/test_ui.js",
+    "test:logic": "node src/test_logic.js",
+    "test:llm": "node src/test_llm_web.js",
+    "test:ui": "node src/test_ui.js",
+    "extract": "python3 src/extract_data.py",
+    "start": "python3 -m http.server 8000 --directory app"
+  },
+  "devDependencies": {
+    "jsdom": "^24.0.0"
+  }
+}

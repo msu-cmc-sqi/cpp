@@ -1,0 +1,14 @@
+# сборка и локальные инструменты/модели (в Git не нужны)
+/build/
+/.tools/
+/models/
+/.llm-server.log
+/.llm-server.pid
+config.json
+orderdesk-state.txt
+orderdesk-state.txt.tmp
+
+# Python / Node
+__pycache__/
+node_modules/
+*.pyc

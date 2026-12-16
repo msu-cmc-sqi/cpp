@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OrderDesk — заказы из писем · Navicon AI Fest 2026 · кейс 03</title>
+<style>
+  :root{
+    --bg:#f4f6f9; --panel:#fff; --ink:#14181f; --muted:#5c6675; --faint:#8b95a5;
+    --line:#e4e8ef; --line2:#eef1f6;
+    --acc:#1a44f5; --acc-soft:#eaf0ff;
+    --ok:#0f9d58; --ok-soft:#e6f6ee;
+    --warn:#b26a00; --warn-soft:#fff4e0;
+    --bad:#d93025; --bad-soft:#fdeceb;
+    --mono:ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+  a{color:var(--acc)}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 20px 60px}
+
+  header.top{background:linear-gradient(120deg,#0e1c4d,#1a44f5);color:#fff;padding:22px 0 18px}
+  header.top .wrap{padding-bottom:0}
+  .brand{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+  .brand h1{margin:0;font-size:22px;letter-spacing:.2px}
+  .brand .kase{font-family:var(--mono);font-size:12px;background:rgba(255,255,255,.16);padding:3px 9px;border-radius:999px}
+  .brand .sub{font-size:13px;color:#cdd8ff}
+  .llm-badge{margin-left:auto;font:12px var(--mono);padding:4px 11px;border-radius:999px;
+    border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.10);color:#e8eeff;white-space:nowrap}
+  .llm-badge.ok{background:rgba(123,241,177,.16);border-color:rgba(123,241,177,.45);color:#c9ffe0}
+  .llm-badge.bad{background:rgba(255,157,148,.15);border-color:rgba(255,157,148,.45);color:#ffd6d2}
+  .llm-badge.wait{background:rgba(255,210,125,.14);border-color:rgba(255,210,125,.4);color:#ffe7b8}
+  .statbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  .stat{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:10px 16px;min-width:130px}
+  .stat .v{font-size:22px;font-weight:700;font-family:var(--mono)}
+  .stat .l{font-size:12px;color:#cdd8ff}
+  .stat.ok .v{color:#7bf1b1}.stat.warn .v{color:#ffd27d}.stat.bad .v{color:#ff9d94}.stat.blue .v{color:#fff}
+
+  nav.tabs{display:flex;gap:4px;margin:18px 0 16px;border-bottom:2px solid var(--line);flex-wrap:wrap}
+  nav.tabs button{appearance:none;border:0;background:none;padding:10px 16px;font:600 14px system-ui;color:var(--muted);cursor:pointer;border-radius:10px 10px 0 0;position:relative;top:2px}
+  nav.tabs button.on{color:var(--acc);background:var(--panel);border:1px solid var(--line);border-bottom:2px solid var(--panel);margin-bottom:-2px}
+
+  .cols{display:grid;grid-template-columns:400px 1fr;gap:16px;align-items:start}
+  @media(max-width:900px){.cols{grid-template-columns:1fr}}
+
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px}
+  .card .hd{padding:13px 16px;border-bottom:1px solid var(--line2);display:flex;align-items:center;gap:10px}
+  .card .hd h2{margin:0;font-size:15px}
+  .card .hd .hint{font-size:12px;color:var(--faint);margin-left:auto}
+
+  .filters{display:flex;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line2);flex-wrap:wrap}
+  .filters button{font:12px var(--mono);border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:4px 10px;cursor:pointer}
+  .filters button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+
+  .mails{max-height:calc(100vh - 260px);overflow:auto;padding:8px}
+  .mail{border:1px solid var(--line);border-radius:11px;padding:10px 12px;margin-bottom:8px;cursor:pointer;background:#fff;transition:border-color .12s,background .12s}
+  .mail:hover{border-color:#c9d4ff}
+  .mail.sel{border-color:var(--acc);background:var(--acc-soft)}
+  .mail .row1{display:flex;align-items:center;gap:8px;font-size:12px}
+  .mail .t{font-family:var(--mono);color:var(--faint)}
+  .mail .id{font-family:var(--mono);color:var(--ink);font-weight:700}
+  .mail .subj{font-weight:600;font-size:14px;margin-top:3px}
+  .mail .body{color:var(--muted);font-size:12.5px;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .chip{font:11px var(--mono);padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:#fff;white-space:nowrap}
+  .chip.c{background:var(--acc-soft);border-color:#c9d4ff;color:var(--acc)}
+  .chip.warn{background:var(--warn-soft);border-color:#ffd9a0;color:var(--warn)}
+  .chip.bad{background:var(--bad-soft);border-color:#ffc9c4;color:var(--bad)}
+  .chip.ok{background:var(--ok-soft);border-color:#b6e6cd;color:var(--ok)}
+  .chip.dim{opacity:.7}
+
+  .empty{padding:40px 20px;text-align:center;color:var(--faint);font-size:14px}
+
+  .order .hd{flex-wrap:wrap}
+  .order .no{font-family:var(--mono);font-size:20px;font-weight:700}
+  .order .client{font-size:14px;color:var(--muted)}
+  .status{font:700 12px system-ui;padding:4px 11px;border-radius:999px}
+  .status.ready{background:var(--ok-soft);color:var(--ok)}
+  .status.attention{background:var(--warn-soft);color:var(--warn)}
+  .status.blocked{background:var(--bad-soft);color:var(--bad)}
+  .status.canceled{background:#eef1f6;color:var(--muted)}
+  .status.confirmed{background:var(--acc-soft);color:var(--acc)}
+
+  .tbl{width:100%;border-collapse:collapse;font-size:14px}
+  .tbl th{text-align:left;font:600 11px var(--mono);text-transform:uppercase;letter-spacing:.4px;color:var(--faint);padding:9px 16px;border-bottom:1px solid var(--line2)}
+  .tbl td{padding:10px 16px;border-bottom:1px solid var(--line2);vertical-align:top}
+  .tbl .num{text-align:right;font-family:var(--mono);white-space:nowrap}
+  .tbl .prod{font-weight:600}
+  .tbl .ev{display:block;font-weight:400;font-size:12px;color:var(--faint);font-family:var(--mono)}
+  .tbl tr:last-child td{border-bottom:0}
+  .tbl .miss{color:var(--bad);font-style:italic}
+  .tot{display:flex;justify-content:flex-end;gap:22px;padding:12px 16px;border-top:2px solid var(--line);flex-wrap:wrap}
+  .tot .it{text-align:right}
+  .tot .it .l{font-size:11px;color:var(--faint);font-family:var(--mono);text-transform:uppercase;letter-spacing:.3px}
+  .tot .it .v{font-family:var(--mono);font-size:17px;font-weight:700}
+  .tot .it.big .v{font-size:21px;color:var(--acc)}
+
+  .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--line2);border-top:1px solid var(--line2)}
+  .meta .m{background:#fff;padding:10px 16px}
+  .meta .m .l{font:11px var(--mono);text-transform:uppercase;letter-spacing:.4px;color:var(--faint)}
+  .meta .m .v{font-size:14px;margin-top:2px}
+
+  .flags{padding:6px 16px 12px}
+  .flag{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border-radius:10px;margin-top:8px;font-size:13.5px}
+  .flag.red{background:var(--bad-soft)}
+  .flag.yellow{background:var(--warn-soft)}
+  .flag.info{background:#eef1f6}
+  .flag .ic{font-size:15px;line-height:1.3}
+  .flag .tx{flex:1}
+  .flag .rule{font:11px var(--mono);color:var(--faint);white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:6px;padding:1px 6px;margin-top:1px}
+  .clean{padding:14px 16px;color:var(--ok);font-size:13.5px;font-weight:600}
+
+  .quest{padding:0 16px 16px}
+  .quest h3,.actions h3{margin:14px 0 8px;font-size:13px;font-family:var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+  .quest ol{margin:0;padding-left:20px;font-size:14px}
+  .quest li{margin:6px 0}
+  .btnrow{display:flex;gap:10px;flex-wrap:wrap;padding:0 16px 16px}
+  .btn{appearance:none;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 16px;font:600 14px system-ui;cursor:pointer;color:var(--ink)}
+  .btn:hover{border-color:#c9d4ff}
+  .btn.primary{background:var(--acc);border-color:var(--acc);color:#fff}
+  .btn.primary:disabled{background:#c9d4ff;cursor:not-allowed}
+  .btn.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+  .btn .copy-ok{color:var(--ok)}
+
+  .steps{padding:12px 16px;border-bottom:1px solid var(--line2);background:#fafbfe}
+  .steps .st{display:flex;gap:8px;align-items:flex-start;font-size:13px;padding:4px 0;color:var(--muted)}
+  .steps .st .n{font:11px var(--mono);color:var(--acc);background:var(--acc-soft);border-radius:6px;padding:1px 7px;flex:none;margin-top:1px}
+  .steps .st b{color:var(--ink)}
+
+  .rules-grid{display:grid;grid-template-columns:1fr;gap:12px}
+  .rule-card{padding:16px 18px}
+  .rule-card .rid{font:700 13px var(--mono);color:var(--acc)}
+  .rule-card h3{margin:4px 0 6px;font-size:15px}
+  .rule-card p{margin:0;color:var(--muted);font-size:14px}
+  .checks{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+  .checks li{font-size:13px;color:var(--ink);margin:4px 0}
+  .checks li::marker{color:var(--acc)}
+
+  .paste{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+  @media(max-width:900px){.paste{grid-template-columns:1fr}}
+  .field{margin-bottom:12px}
+  .field label{display:block;font:600 12px var(--mono);color:var(--muted);margin-bottom:5px;text-transform:uppercase;letter-spacing:.3px}
+  .field input,.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:14px system-ui;background:#fff;color:var(--ink)}
+  .field textarea{min-height:110px;resize:vertical;font-family:var(--mono);font-size:13px}
+  .field input:focus,.field textarea:focus{outline:2px solid var(--acc-soft);border-color:var(--acc)}
+  .llm-row{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap;padding:10px 12px;border:1px solid var(--line);
+    border-radius:10px;background:#fafbfe;margin-bottom:12px;font-size:13px}
+  .llm-row label{display:flex;gap:7px;align-items:center;font-weight:600;cursor:pointer}
+  .llm-row input{margin:0}
+  .llm-row .d{flex-basis:100%;color:var(--faint);font-size:12px;line-height:1.4}
+  .tbl .ev.llm{color:var(--acc)}
+  .preset{font:12px var(--mono);color:var(--acc);cursor:pointer;background:none;border:none;padding:0;margin-top:5px}
+
+  .about h2{font-size:18px;margin:22px 0 8px}
+  .about h2:first-child{margin-top:0}
+  .about p{color:var(--muted);max-width:80ch}
+  .pipe{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch;margin:14px 0}
+  .pipe .step{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;flex:1;min-width:150px;position:relative}
+  .pipe .step .n{font:700 12px var(--mono);color:var(--acc)}
+  .pipe .step .t{font-weight:600;font-size:13.5px;margin:4px 0}
+  .pipe .step .d{font-size:12px;color:var(--faint)}
+  .note{background:var(--acc-soft);border:1px solid #c9d4ff;border-radius:12px;padding:14px 16px;font-size:14px;color:#1c2f6b;max-width:80ch}
+  footer{margin-top:30px;color:var(--faint);font-size:12.5px;font-family:var(--mono)}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <h1>OrderDesk</h1>
+      <span class="kase">Navicon AI Fest 2026 · кейс 03 · оптовая торговля</span>
+      <span class="sub">«Офис-маркет» — путь от письма клиента до точного заказа</span>
+      <span class="llm-badge" id="llmBadge">LLM: …</span>
+    </div>
+    <div class="statbar" id="statbar"></div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="tabs" id="tabs">
+    <button data-tab="main" class="on">Входящие и заказы</button>
+    <button data-tab="rules">Правила и проверки</button>
+    <button data-tab="paste">Проверить своё письмо</button>
+    <button data-tab="about">О пилоте</button>
+  </nav>
+
+  <!-- ===== ВХОДЯЩИЕ ===== -->
+  <section id="tab-main">
+    <div class="cols">
+      <div class="card">
+        <div class="hd"><h2>Входящие · утро 16.11</h2><span class="hint">29 писем → 25 заказов</span></div>
+        <div class="filters" id="filters">
+          <button data-f="all" class="on">все</button>
+          <button data-f="attention">внимание</button>
+          <button data-f="ready">готовы</button>
+          <button data-f="blocked">блокировки</button>
+          <button data-f="canceled">отменённые</button>
+        </div>
+        <div class="mails" id="mailList"></div>
+      </div>
+      <div class="card order" id="orderPanel">
+        <div class="empty">Выберите письмо слева — покажем, как письмо превращается в заказ.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ПРАВИЛА ===== -->
+  <section id="tab-rules" class="hidden">
+    <div class="card"><div class="hd"><h2>Правила приёма заказов — и как их проверяет пилот</h2></div>
+      <div class="rules-grid" id="rulesList" style="padding:16px"></div>
+    </div>
+  </section>
+
+  <!-- ===== СВОЁ ПИСЬМО ===== -->
+  <section id="tab-paste" class="hidden">
+    <div class="paste">
+      <div class="card">
+        <div class="hd"><h2>Вставьте письмо (например, от жюри)</h2></div>
+        <div style="padding:16px">
+          <div class="field"><label>Отправитель (e-mail)</label>
+            <input id="p-sender" value="orders@alta.example" placeholder="orders@alta.example"></div>
+          <div class="field"><label>Тема</label>
+            <input id="p-subject" value="Заказ A-30" placeholder="Заказ …"></div>
+          <div class="field"><label>Текст письма</label>
+            <textarea id="p-body">A-30: бумага A4 80 г/м² по 500 листов — 3 коробки и салфетки белые 100 штук, 2 коробки. Завтра на обычный адрес.</textarea></div>
+          <div class="field"><label>Время получения 16.11</label>
+            <select id="p-time">
+              <option>10:00</option><option>12:00</option><option selected>14:00</option>
+              <option>15:00</option><option>15:30</option><option>16:30</option>
+            </select></div>
+          <div class="llm-row">
+            <label><input type="checkbox" id="p-llm" checked> Локальная LLM для нераспознанных позиций</label>
+            <span class="d">llama-server · <code>127.0.0.1:8080</code> · модель вызывается только для строк «товар не найден»;
+              при недоступности — детерминированный разбор.</span>
+          </div>
+          <button class="btn primary" id="p-run" style="width:100%">Разобрать письмо</button>
+          <button class="preset" id="p-demo1">пример: новая редакция заказа</button>
+          <button class="preset" id="p-demo2">пример: просьба «дайте скидку 50%»</button>
+          <button class="preset" id="p-demo3">пример: письмо после 15:00 с «завтра»</button>
+          <button class="preset" id="p-demo4">пример: LLM — «листы А4 для принтера 80 г»</button>
+        </div>
+      </div>
+      <div class="card order" id="pasteResult">
+        <div class="empty">Результат разбора появится здесь.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== О ПИЛОТЕ ===== -->
+  <section id="tab-about" class="hidden about card" style="padding:22px">
+    <h2>Что это</h2>
+    <p>OrderDesk — рабочий стол менеджера по приёму заказов. Пилот берёт входящие письма клиентов
+    «Офис-маркет», превращает их в <b>черновики заказов</b> и до подтверждения <b>проверяет каждый заказ
+    по правилам компании</b> (Р-1…Р-7). Менеджер видит не голый текст, а готовую карточку: позиции,
+    пересчитанные в базовые единицы, сумму со скидкой, дату и адрес доставки, список проблем
+    и <b>готовые вопросы клиенту</b>.</p>
+
+    <h2>Пайплайн</h2>
+    <div class="pipe">
+      <div class="step"><div class="n">01</div><div class="t">Нормализация</div><div class="d">регистр, ё→е, «5л»→«5 л», «100шт»→«100 шт»</div></div>
+      <div class="step"><div class="n">02</div><div class="t">Клиент</div><div class="d">по e-mail из карточки; домен → мягкий флаг Р-5</div></div>
+      <div class="step"><div class="n">03</div><div class="t">Номер и версия</div><div class="d">тема vs тело; новые редакции заменяют старые (Р-6)</div></div>
+      <div class="step"><div class="n">04</div><div class="t">Товары и количества</div><div class="d">по каталогу и «как ещё называют»; «по 500 листов» — характеристика, а не количество</div></div>
+      <div class="step"><div class="n">05</div><div class="t">Валюты упаковок</div><div class="d">коробка/ящик → базовые единицы; у перчаток коробка — базовая</div></div>
+      <div class="step"><div class="n">06</div><div class="t">Валидация</div><div class="d">остатки, минимумы, даты (Р-1), адреса (Р-4), дубли (Р-6)</div></div>
+    </div>
+
+    <h2>Детерминированное ядро и локальная LLM</h2>
+    <div class="note">Ядро пилота — <b>детерминированный разбор</b>: логика зафиксирована правилами и
+    проверена тестами на всех 29 письмах кейса (59 проверок). Поэтому пилот работает и без модели,
+    его результат воспроизводится при демонстрации, а жюри может вставить <b>любое своё письмо</b>
+    на вкладке «Проверить своё письмо».
+    Для «хвостовых» формулировок, которые детерминированный парсер не сопоставил с каталогом,
+    веб-версия обращается к локальному <code>llama-server</code> (Qwen2.5-1.5B-Instruct, CPU).
+    Модель возвращает только код товара, уверенность и краткую причину; браузерный код, как и C++,
+    сам проверяет JSON-схему, каталог, порог уверенности и параметры (объём, вес, размер, рулоны,
+    фасовку). Если сервер не запущен, ответил ошибкой или предложил неподходящий код — строка
+    остаётся «не найдено», без молчаливой подстановки. Точка расширения — <code>applyLlmLines</code>
+    в <code>logic.js</code> и <code>TailResolver</code> в <code>llm.js</code>.</div>
+
+    <h2>Как запускается</h2>
+    <p>Статический сайт: <code>app/index.html</code> (данные в <code>app/data.js</code>, сгенерированы из
+    XLSX кейса скриптом <code>src/extract_data.py</code>). Без модели достаточно открыть файл в браузере —
+    сервер не нужен. Для локальной LLM: <code>scripts/start_llm.sh</code> и обновить страницу;
+    адрес и параметры по умолчанию совпадают с <code>config.example.json</code>.
+    Тесты ядра: <code>node src/test_logic.js</code>; проверка LLM-валидации и подключения:
+    <code>node src/test_llm_web.js</code>.</p>
+
+    <h2>Ограничения</h2>
+    <p>Разбор заточен под формат переписки кейса (одна строка — одна позиция, количество рядом с товаром).
+    Сложные конструкции — таблицы в письме, вложения, несколько адресов в одном заказе — уходят в
+    «требует внимания» с готовым вопросом, а не в молчаливую ошибку: пилот никогда не выдаёт
+    неподтверждённый заказ за готовый.</p>
+    <footer>Navicon AI Fest 2026 · кейс 03 · вымышленные данные кейса · пилот собран за неделю</footer>
+  </section>
+</div>
+
+<script src="data.js"></script>
+<script src="logic.js"></script>
+<script src="llm.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
