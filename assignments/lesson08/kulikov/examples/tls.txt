@@ -1,0 +1,3 @@
+15:00:00 WARN certificate expired
+15:00:02 ERROR TLS handshake failed
+15:00:02 ERROR request cancelled

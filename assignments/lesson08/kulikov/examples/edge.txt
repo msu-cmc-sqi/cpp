@@ -1,0 +1,3 @@
+23:59:59 ERROR connection refused
+23:58:59 WARN service stopped
+23:58:58 WARN ignored
