@@ -1,0 +1,10 @@
+{
+  "llm": {
+    "enabled": true,
+    "baseUrl": "http://127.0.0.1:8080",
+    "model": "qwen2.5-1.5b-instruct-q4_k_m",
+    "timeoutMs": 45000,
+    "maxTokens": 96,
+    "minConfidence": 0.55
+  }
+}
