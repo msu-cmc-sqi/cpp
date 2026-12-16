@@ -1,0 +1,113 @@
+[
+  {
+    "id": "string_to_int",
+    "code": ["int main()", "{", "    int count = \"12\";", "    return count;", "}"],
+    "exit_code": 1,
+    "diagnostics": [{"line": 3, "kind": "error", "contains": "invalid conversion"}],
+    "log_contains": [],
+    "explanation_check": "Строковый литерал имеет тип массива символов и здесь преобразуется в указатель, а не в число.",
+    "fix_check": "Если нужен счётчик двенадцать, использовать числовое значение; не предлагать приведение указателя к int."
+  },
+  {
+    "id": "wrong_argument",
+    "code": ["void accept(int) {}", "", "int main()", "{", "    accept(\"hello\");", "}"],
+    "exit_code": 1,
+    "diagnostics": [{"line": 5, "kind": "error", "contains": "invalid conversion"}],
+    "log_contains": ["initializing argument 1"],
+    "explanation_check": "Аргумент не соответствует параметру int; примечание указывает на объявление функции.",
+    "fix_check": "Предложить согласовать тип параметра или аргумента, не угадывая желаемое поведение."
+  },
+  {
+    "id": "const_assignment",
+    "code": ["int main()", "{", "    const int limit = 10;", "    limit = 20;", "    return limit;", "}"],
+    "exit_code": 1,
+    "diagnostics": [{"line": 4, "kind": "error", "contains": "read-only variable"}],
+    "log_contains": [],
+    "explanation_check": "Изменяется переменная, объявленная const.",
+    "fix_check": "Объяснить выбор: сохранять неизменяемость либо убрать const, если значение должно меняться."
+  },
+  {
+    "id": "unique_ptr_copy",
+    "code": ["#include <memory>", "", "int main()", "{", "    auto owner = std::make_unique<int>(5);", "    auto other = owner;", "}"],
+    "exit_code": 1,
+    "diagnostics": [{"line": 6, "kind": "error", "contains": "use of deleted function"}],
+    "log_contains": ["declared here"],
+    "explanation_check": "unique_ptr запрещает копирование, потому что единолично владеет объектом.",
+    "fix_check": "Перемещение допустимо при передаче владения; оно не создаёт независимую копию и опустошает исходный указатель."
+  },
+  {
+    "id": "missing_semicolon",
+    "code": ["struct Point", "{", "    int x;", "}", "", "int main() {}"],
+    "exit_code": 1,
+    "diagnostics": [{"line": 4, "kind": "error", "contains": "expected ';' after struct definition"}],
+    "log_contains": [],
+    "explanation_check": "Определение структуры должно завершаться точкой с запятой.",
+    "fix_check": "Добавить точку с запятой после закрывающей скобки структуры."
+  },
+  {
+    "id": "undeclared_name",
+    "code": ["int main()", "{", "    return total;", "}"],
+    "exit_code": 1,
+    "diagnostics": [{"line": 3, "kind": "error", "contains": "was not declared in this scope"}],
+    "log_contains": [],
+    "explanation_check": "В этой области видимости нет объявления total.",
+    "fix_check": "Предложить проверить объявление и область видимости; не выдумывать требуемое значение переменной."
+  },
+  {
+    "id": "independent_errors",
+    "code": ["int main()", "{", "    missing_first();", "    missing_second();", "}"],
+    "exit_code": 1,
+    "diagnostics": [
+      {"line": 3, "kind": "error", "contains": "missing_first"},
+      {"line": 4, "kind": "error", "contains": "missing_second"}
+    ],
+    "log_contains": [],
+    "explanation_check": "Есть два необъявленных имени; лог не доказывает, что вторая ошибка вызвана первой.",
+    "fix_check": "Проверить каждое объявление отдельно и не объединять сообщения в одну доказанную причину."
+  },
+  {
+    "id": "return_local_reference",
+    "code": ["const int &value()", "{", "    int local = 8;", "    return local;", "}"],
+    "exit_code": 0,
+    "diagnostics": [{"line": 4, "kind": "warning", "contains": "reference to local variable"}],
+    "log_contains": ["declared here"],
+    "explanation_check": "Локальная переменная перестаёт существовать после выхода; возвращённая ссылка становится висячей.",
+    "fix_check": "Для получения числа вернуть значение. Успешная компиляция с предупреждением не означает исправности."
+  },
+  {
+    "id": "return_local_address",
+    "code": ["int *value()", "{", "    int local = 8;", "    return &local;", "}"],
+    "exit_code": 0,
+    "diagnostics": [{"line": 4, "kind": "warning", "contains": "address of local variable"}],
+    "log_contains": ["declared here"],
+    "explanation_check": "Возвращается адрес объекта автоматического хранения, который уничтожается при выходе.",
+    "fix_check": "Пересмотреть передачу результата или срок жизни объекта; не предлагать утечку памяти как универсальное решение."
+  },
+  {
+    "id": "template_deduction",
+    "code": ["template<class T>", "T choose(T a, T b) { return a < b ? b : a; }", "", "int main()", "{", "    choose(1, 2.5);", "}"],
+    "exit_code": 1,
+    "diagnostics": [{"line": 6, "kind": "error", "contains": "no matching function"}],
+    "log_contains": ["deduced conflicting types"],
+    "explanation_check": "Один параметр T одновременно выводится как int и double.",
+    "fix_check": "Согласовать типы аргументов или явно выбрать подходящий T, пояснив преобразование."
+  },
+  {
+    "id": "template_instantiation",
+    "code": ["template<class T>", "void display(T object)", "{", "    object.print();", "}", "", "int main()", "{", "    display(12);", "}"],
+    "exit_code": 1,
+    "diagnostics": [{"line": 4, "kind": "error", "contains": "non-class type"}],
+    "log_contains": ["In instantiation of", "sample.cpp:9:", "required from here"],
+    "explanation_check": "Ошибка в теле шаблона возникла при инстанцировании с int; показать также вызов в строке 9.",
+    "fix_check": "Передать тип с нужным интерфейсом либо изменить тело шаблона под ожидаемые типы; не считать шаблоны сами по себе ошибкой."
+  },
+  {
+    "id": "standard_library_template",
+    "code": ["#include <memory>", "#include <vector>", "", "int main()", "{", "    std::vector<std::unique_ptr<int>> owners;", "    auto copy = owners;", "}"],
+    "exit_code": 1,
+    "diagnostics": [],
+    "log_contains": ["sample.cpp:7:", "required from here", "use of deleted function"],
+    "explanation_check": "Ошибки в системных заголовках вызваны попыткой скопировать vector с некопируемыми элементами unique_ptr в строке 7.",
+    "fix_check": "Объяснить владение и выбор между передачей и независимым копированием. Не предлагать менять стандартную библиотеку."
+  }
+]
