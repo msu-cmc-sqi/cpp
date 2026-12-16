@@ -1,9 +1,9 @@
 Test project D:/Prak_Sagimbaev_Timur_323/assignments/lesson08/Sagimbaev/build
     Start 1: unit
-1/2 Test #1: unit .............................   Passed    0.29 sec
+1/2 Test #1: unit .............................   Passed    0.27 sec
     Start 2: integration
-2/2 Test #2: integration ......................   Passed    3.35 sec
+2/2 Test #2: integration ......................   Passed    3.15 sec
 
 100% tests passed, 0 tests failed out of 2
 
-Total Test time (real) =   3.65 sec
+Total Test time (real) =   3.64 sec

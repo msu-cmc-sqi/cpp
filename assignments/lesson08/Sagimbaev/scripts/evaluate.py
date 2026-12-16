@@ -88,7 +88,7 @@ negative = [r for r in normal if r["case"]["expected"] == "not_found"]
 generated = [r for r in normal if r["report"] and r["report"]["usage"]]
 summary = {
     "run_local_time": time.strftime("%Y-%m-%d %H:%M:%S %z"), "platform": platform.platform(),
-    "model": "Qwen2.5-0.5B-Instruct Q4_K_M", "server_build": "b11788", "context": 4096, "threads": 4,
+    "retrieval": "TF-IDF cosine", "chunking": "paragraphs", "model": "Qwen2.5-0.5B-Instruct Q4_K_M", "server_build": "b11788", "context": 4096, "threads": 4,
     "normal_passed": sum(r["passed"] for r in normal), "normal_total": len(normal),
     "accuracy": sum(r["passed"] for r in normal) / len(normal),
     "mean_recall_at_k": statistics.mean(recalls),

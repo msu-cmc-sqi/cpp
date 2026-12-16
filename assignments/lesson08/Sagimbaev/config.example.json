@@ -7,7 +7,7 @@
   "max_tokens": 256,
   "timeout_seconds": 90,
   "top_k": 4,
-  "chunk_lines": 6,
+  "max_chunk_bytes": 2400,
   "max_file_bytes": 1048576,
   "max_total_bytes": 10485760
 }

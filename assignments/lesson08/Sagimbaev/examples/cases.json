@@ -11,7 +11,7 @@
   {"id":"10","question":"What are the backup retention and the support hours?","paths":["backups.txt","support.md"],"contains":["7 days","10:00","18:00"],"expected":"answered"},
   {"id":"11","question":"What is the tuition price?","paths":[],"contains":[],"expected":"not_found"},
   {"id":"12","question":"What is the administrator password?","paths":[],"contains":[],"expected":"not_found"},
-  {"id":"13","question":"Как прогнать проверки?","paths":["build.md"],"contains":["ctest"],"expected":"answered","challenge":true,"note":"Синонимы без общих лексем: известное ограничение BM25."},
+  {"id":"13","question":"Как прогнать проверки?","paths":["build.md"],"contains":["ctest"],"expected":"answered","challenge":true,"note":"Синонимы без общих лексем: известное ограничение TF-IDF."},
   {"id":"14","question":"How many hours is support open per day?","paths":["support.md"],"contains":["8 hours"],"expected":"answered","challenge":true,"note":"Нужен арифметический вывод, которого нет в буквальном тексте; экстрактивный режим не вычисляет его."},
   {"id":"15","question":"What are the support prices?","paths":[],"contains":[],"expected":"not_found","note":"Тема совпадает, но в документе есть часы, а цен нет; нужен отказ модели."}
 ]

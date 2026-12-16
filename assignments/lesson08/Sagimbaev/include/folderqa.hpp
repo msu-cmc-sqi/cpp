@@ -11,7 +11,7 @@ using nlohmann::json;
 struct Config {
     fs::path documents, index;
     std::string server_url, model;
-    int context_size, max_tokens, timeout_seconds, top_k, chunk_lines;
+    int context_size, max_tokens, timeout_seconds, top_k, max_chunk_bytes;
     std::size_t max_file_bytes, max_total_bytes;
 };
 struct Chunk { int id, line; std::string path, text; };

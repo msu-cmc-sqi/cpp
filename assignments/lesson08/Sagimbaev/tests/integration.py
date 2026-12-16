@@ -69,7 +69,7 @@ try:
         (root / "documents/инструкция.md").write_text("Тесты запускаются командой ctest.\n", encoding="utf-8")
         cfg = {"documents": "documents", "index": "data/index.json", "server_url": f"http://127.0.0.1:{server.server_port}",
                "model": "mock", "context_size": 4096, "max_tokens": 256, "timeout_seconds": 1, "top_k": 4,
-               "chunk_lines": 6, "max_file_bytes": 1048576, "max_total_bytes": 10485760}
+               "max_chunk_bytes": 2400, "max_file_bytes": 1048576, "max_total_bytes": 10485760}
         (root / "config.json").write_text(json.dumps(cfg), encoding="utf-8")
 
         def run(*args, expected=0):

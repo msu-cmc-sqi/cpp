@@ -1,5 +1,5 @@
 {
-  "elapsed_ms": 3253.3093,
+  "elapsed_ms": 2978.2729,
   "evidence": [
     {
       "line_end": 6,
@@ -22,7 +22,7 @@
   "retrieved": [
     {
       "path": "build.md",
-      "score": 4.421444444556376,
+      "score": 0.28812703086950986,
       "source_id": 1
     }
   ],

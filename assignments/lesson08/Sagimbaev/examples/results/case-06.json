@@ -1,5 +1,5 @@
 {
-  "elapsed_ms": 1103.2843,
+  "elapsed_ms": 1004.7937,
   "evidence": [
     {
       "line_end": 3,
@@ -22,7 +22,7 @@
   "retrieved": [
     {
       "path": "backups.txt",
-      "score": 3.9811100233241694,
+      "score": 0.5186838925107369,
       "source_id": 0
     }
   ],

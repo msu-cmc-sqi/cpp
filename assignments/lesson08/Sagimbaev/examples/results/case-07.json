@@ -1,5 +1,5 @@
 {
-  "elapsed_ms": 1489.1976,
+  "elapsed_ms": 1310.3561,
   "evidence": [
     {
       "line_end": 2,
@@ -22,7 +22,7 @@
   "retrieved": [
     {
       "path": "support.md",
-      "score": 3.739777376544682,
+      "score": 0.45649251490251364,
       "source_id": 3
     }
   ],
