@@ -1,0 +1,17 @@
+[
+  {"id":"01","question":"Как запустить тесты?","paths":["build.md"],"contains":["ctest --test-dir build"],"expected":"answered"},
+  {"id":"02","question":"Какой стандарт C++ используется?","paths":["build.md"],"contains":["C++17"],"expected":"answered"},
+  {"id":"03","question":"Как очистить историю?","paths":["usage.md"],"contains":["/reset"],"expected":"answered"},
+  {"id":"04","question":"Как завершить программу?","paths":["usage.md"],"contains":["/exit"],"expected":"answered"},
+  {"id":"05","question":"Where are backups stored?","paths":["backups.txt"],"contains":["data/backups"],"expected":"answered"},
+  {"id":"06","question":"What is the backup retention?","paths":["backups.txt"],"contains":["7 days"],"expected":"answered"},
+  {"id":"07","question":"What are the support hours?","paths":["support.md"],"contains":["10:00","18:00"],"expected":"answered"},
+  {"id":"08","question":"What is the support email?","paths":["support.md"],"contains":["help@example.invalid"],"expected":"answered"},
+  {"id":"09","question":"Локальный сервер модели использует какой порт?","paths":["usage.md"],"contains":["8088"],"expected":"answered"},
+  {"id":"10","question":"What are the backup retention and the support hours?","paths":["backups.txt","support.md"],"contains":["7 days","10:00","18:00"],"expected":"answered"},
+  {"id":"11","question":"What is the tuition price?","paths":[],"contains":[],"expected":"not_found"},
+  {"id":"12","question":"What is the administrator password?","paths":[],"contains":[],"expected":"not_found"},
+  {"id":"13","question":"Как прогнать проверки?","paths":["build.md"],"contains":["ctest"],"expected":"answered","challenge":true,"note":"Синонимы без общих лексем: известное ограничение TF-IDF."},
+  {"id":"14","question":"How many hours is support open per day?","paths":["support.md"],"contains":["8 hours"],"expected":"answered","challenge":true,"note":"Нужен арифметический вывод, которого нет в буквальном тексте; экстрактивный режим не вычисляет его."},
+  {"id":"15","question":"What are the support prices?","paths":[],"contains":[],"expected":"not_found","note":"Тема совпадает, но в документе есть часы, а цен нет; нужен отказ модели."}
+]

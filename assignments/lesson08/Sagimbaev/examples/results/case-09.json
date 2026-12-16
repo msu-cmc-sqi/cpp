@@ -1,0 +1,36 @@
+{
+  "elapsed_ms": 1418.918,
+  "evidence": [
+    {
+      "line_end": 4,
+      "line_start": 4,
+      "path": "usage.md",
+      "quote": "Локальный сервер модели использует порт 8088.",
+      "source_id": 4
+    }
+  ],
+  "fingerprints": {
+    "backups.txt": "3b772dd126ab59d:99",
+    "build.md": "fc61da942d6a3e4b:188",
+    "security.md": "2ec0b5da030bce29:c4",
+    "support.md": "2911e710c546d02f:d9",
+    "usage.md": "54f6028bbc73819:17d"
+  },
+  "model": "folder-model",
+  "question": "Локальный сервер модели использует какой порт?",
+  "reason": "verified_quotes",
+  "retrieved": [
+    {
+      "path": "usage.md",
+      "score": 0.3709815778277647,
+      "source_id": 4
+    }
+  ],
+  "status": "answered",
+  "usage": {
+    "completion_tokens": 29,
+    "prompt_tokens": 341,
+    "total_tokens": 370
+  },
+  "version": 1
+}

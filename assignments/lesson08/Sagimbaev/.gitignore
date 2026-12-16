@@ -1,0 +1,8 @@
+build*/
+data/
+__pycache__/
+.env
+config.local.json
+*.gguf
+*.exe
+*.dll

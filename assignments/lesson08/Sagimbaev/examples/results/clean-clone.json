@@ -1,0 +1,17 @@
+{
+  "started": "2026-12-15T23:57:17.9389780+03:00",
+  "finished": "2026-12-15T23:58:18.1183843+03:00",
+  "commit": "336035f83ec26f817f06f2c3495bc3a5699eb36f",
+  "clone": "D:\\FolderQA-clean-20261215",
+  "os": "Microsoft Windows NT 10.0.26300.0",
+  "dependencies": "Fresh CMake downloads, pinned SHA-256; no source overrides or old build directories",
+  "configure": "PASS",
+  "build": "PASS",
+  "ctest": "PASS",
+  "index": "PASS",
+  "ask": "PASS",
+  "export": "PASS",
+  "refusal": "PASS",
+  "runtime_network_check": "Only loopback HTTP. Invalid external proxies set during runtime. Machine network was not globally disabled.",
+  "executable_sha256": "97EB2850564B7705E131FB45E772CC0AFE8C8FD659849EB5CB20281340035AB3"
+}

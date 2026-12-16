@@ -1,0 +1,36 @@
+{
+  "elapsed_ms": 2978.2729,
+  "evidence": [
+    {
+      "line_end": 6,
+      "line_start": 1,
+      "path": "build.md",
+      "quote": "# Сборка проекта\nИспользуется стандарт C++17.\nДля настройки сборки выполните cmake -S . -B build.\nСборка Debug: cmake --build build --config Debug.\nТесты запускаются командой ctest --test-dir build -C Debug.\nПеред сборкой установите Visual Studio с компонентами C++.",
+      "source_id": 1
+    }
+  ],
+  "fingerprints": {
+    "backups.txt": "3b772dd126ab59d:99",
+    "build.md": "fc61da942d6a3e4b:188",
+    "security.md": "2ec0b5da030bce29:c4",
+    "support.md": "2911e710c546d02f:d9",
+    "usage.md": "54f6028bbc73819:17d"
+  },
+  "model": "folder-model",
+  "question": "Какой стандарт C++ используется?",
+  "reason": "verified_quotes",
+  "retrieved": [
+    {
+      "path": "build.md",
+      "score": 0.28812703086950986,
+      "source_id": 1
+    }
+  ],
+  "status": "answered",
+  "usage": {
+    "completion_tokens": 100,
+    "prompt_tokens": 354,
+    "total_tokens": 454
+  },
+  "version": 1
+}

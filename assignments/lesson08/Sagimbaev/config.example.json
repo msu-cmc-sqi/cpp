@@ -1,0 +1,13 @@
+{
+  "documents": "examples/documents",
+  "index": "data/index.json",
+  "server_url": "http://127.0.0.1:8088",
+  "model": "folder-model",
+  "context_size": 4096,
+  "max_tokens": 256,
+  "timeout_seconds": 90,
+  "top_k": 4,
+  "max_chunk_bytes": 2400,
+  "max_file_bytes": 1048576,
+  "max_total_bytes": 10485760
+}
