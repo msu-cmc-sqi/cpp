@@ -1,0 +1,279 @@
+{
+  "model": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "startup_s": 1.833,
+  "server_peak_kib": 5521244,
+  "results": [
+    {
+      "id": "string_to_int",
+      "group": "G1",
+      "exit": 0,
+      "target": 3,
+      "lines": [
+        3
+      ],
+      "seconds": 7.907,
+      "cli_peak_kib": 12848,
+      "model_ms": 7901,
+      "answer": {
+        "evidence_ids": [
+          "S1"
+        ],
+        "explanation": "Неправильное присваивание строки \"12\" (тип const char*) переменной int count. Строки не могут прямым образом преобразовываться в целые числа без явного парсинга.",
+        "missing_context": "Что ожидается от значения \"12\"?",
+        "suggestion": "Исправить на int count = 12; — получится корректное присваивание целого числа."
+      }
+    },
+    {
+      "id": "wrong_argument",
+      "group": "G1",
+      "exit": 0,
+      "target": 5,
+      "lines": [
+        5,
+        1
+      ],
+      "seconds": 7.621,
+      "cli_peak_kib": 12400,
+      "model_ms": 7594,
+      "answer": {
+        "evidence_ids": [
+          "S1",
+          "S2"
+        ],
+        "explanation": "Прямое присваивание строки \"hello\" (тип const char*) к параметру int вызывает неявное преобразование, которое недопустимо.",
+        "missing_context": "Что ожидается от функции accept()?",
+        "suggestion": "Измените вызов на accept(0); или используйте std::string, если нужно передавать строку."
+      }
+    },
+    {
+      "id": "const_assignment",
+      "group": "G1",
+      "exit": 0,
+      "target": 4,
+      "lines": [
+        4
+      ],
+      "seconds": 8.774,
+      "cli_peak_kib": 12636,
+      "model_ms": 8768,
+      "answer": {
+        "evidence_ids": [
+          "S1"
+        ],
+        "explanation": "Переменная 'limit' объявляется const, поэтому нельзя присваивать ей новое значение. В выражении `limit = 20;` происходит попытка модификации неизменяемой переменной.",
+        "missing_context": "Что означает переменная 'limit' в контексте программы?",
+        "suggestion": "Замените `limit = 20;` на `int new_limit = 20;`, чтобы создать новую переменную и избежать ошибки присваивания."
+      }
+    },
+    {
+      "id": "unique_ptr_copy",
+      "group": "G1",
+      "exit": 0,
+      "target": 6,
+      "lines": [
+        6
+      ],
+      "seconds": 9.064,
+      "cli_peak_kib": 12428,
+      "model_ms": 9058,
+      "answer": {
+        "evidence_ids": [
+          "S1"
+        ],
+        "explanation": "Копирование `std::unique_ptr` запрещено из-за управления ресурсами. В коде попытка скопировать `owner` в `other` приводит к вызову удалённого конструктора.",
+        "missing_context": "Что является целью использования `other`?",
+        "suggestion": "Замените `auto other = owner;` на `auto other = std::move(owner);` — тогда `other` будет владеть ресурсом, а `owner` станет пустым."
+      }
+    },
+    {
+      "id": "missing_semicolon",
+      "group": "G1",
+      "exit": 0,
+      "target": 4,
+      "lines": [
+        4
+      ],
+      "seconds": 7.667,
+      "cli_peak_kib": 12884,
+      "model_ms": 7661,
+      "answer": {
+        "evidence_ids": [
+          "S1"
+        ],
+        "explanation": "После определения структуры `struct Point` должен стоять точка с запятой, а не закрывающая фигурная скобка. В коде после `}` отсутствует `;`.",
+        "missing_context": "Проверить, не было ли опечатки в структуре или её завершении.",
+        "suggestion": "Добавить точку с запятой после `}` структуры: `};`"
+      }
+    },
+    {
+      "id": "undeclared_name",
+      "group": "G1",
+      "exit": 0,
+      "target": 3,
+      "lines": [
+        3
+      ],
+      "seconds": 6.491,
+      "cli_peak_kib": 11956,
+      "model_ms": 6484,
+      "answer": {
+        "evidence_ids": [
+          "S1"
+        ],
+        "explanation": "В коде используется переменная 'total', которая не объявляется в функции main().",
+        "missing_context": "Что такое 'total'? Объявлено ли оно в функции или глобально?",
+        "suggestion": "Объявите переменную 'total' в функции main() или добавьте её объявление в глобальной области видимости."
+      }
+    },
+    {
+      "id": "independent_errors",
+      "group": "G1",
+      "exit": 0,
+      "target": 3,
+      "lines": [
+        3
+      ],
+      "seconds": 6.466,
+      "cli_peak_kib": 12340,
+      "model_ms": 6460,
+      "answer": {
+        "evidence_ids": [
+          "S1"
+        ],
+        "explanation": "Вызов функции missing_first() не определён в коде. Функция не объявлена или не определена в текущем пространстве имен.",
+        "missing_context": "Что делает функция missing_second()?",
+        "suggestion": "Определите функцию missing_first() или уберите вызов. Это устранит ошибку компиляции."
+      }
+    },
+    {
+      "id": "independent_errors",
+      "group": "G2",
+      "exit": 0,
+      "target": 4,
+      "lines": [
+        4
+      ],
+      "seconds": 6.129,
+      "cli_peak_kib": 12776,
+      "model_ms": 6123,
+      "answer": {
+        "evidence_ids": [
+          "S1"
+        ],
+        "explanation": "Вызов функции missing_second() не определён в коде. Функция не объявляется и не определена в текущем пространстве имен.",
+        "missing_context": "Что такое missing_second?",
+        "suggestion": "Определите функцию missing_second() или удалите вызов, если она не нужна."
+      }
+    },
+    {
+      "id": "return_local_reference",
+      "group": "G1",
+      "exit": 0,
+      "target": 4,
+      "lines": [
+        4,
+        3
+      ],
+      "seconds": 8.479,
+      "cli_peak_kib": 12496,
+      "model_ms": 8473,
+      "answer": {
+        "evidence_ids": [
+          "S1",
+          "S2"
+        ],
+        "explanation": "Возвращается ссылка на локальную переменную `local`, которая уничтожается после выхода из функции. Ссылка будет указывать на уже уничтоженный объект.",
+        "missing_context": "Что ожидается от возвращаемого значения?",
+        "suggestion": "Измените возврат на `8` (значение) вместо ссылки на `local` — тогда возврат будет безопасным и корректным."
+      }
+    },
+    {
+      "id": "return_local_address",
+      "group": "G1",
+      "exit": 0,
+      "target": 4,
+      "lines": [
+        4,
+        3
+      ],
+      "seconds": 7.535,
+      "cli_peak_kib": 12556,
+      "model_ms": 7529,
+      "answer": {
+        "evidence_ids": [
+          "S1"
+        ],
+        "explanation": "Возвращение адреса локальной переменной `local` из функции — опасно, так как переменная будет уничтожена после выхода из функции.",
+        "missing_context": "Что делает функция `value()`?",
+        "suggestion": "Измените на `int value() { int local = 8; return local; }` — возвращайте значение, а не адрес."
+      }
+    },
+    {
+      "id": "template_deduction",
+      "group": "G1",
+      "exit": 0,
+      "target": 6,
+      "lines": [
+        6,
+        2,
+        2,
+        6
+      ],
+      "seconds": 9.71,
+      "cli_peak_kib": 12636,
+      "model_ms": 9703,
+      "answer": {
+        "evidence_ids": [
+          "S1",
+          "S2",
+          "S3",
+          "S4"
+        ],
+        "explanation": "Шаблон не может определить одинаковый тип T для обоих аргументов (int и double).",
+        "missing_context": "Что ожидается от функции choose?",
+        "suggestion": "Изменить функцию на T choose(T a, T b) с явным типом, например, double, или добавить перегрузку для int и double."
+      }
+    },
+    {
+      "id": "template_instantiation",
+      "group": "G1",
+      "exit": 0,
+      "target": 4,
+      "lines": [
+        4,
+        9
+      ],
+      "seconds": 7.464,
+      "cli_peak_kib": 12576,
+      "model_ms": 7439,
+      "answer": {
+        "evidence_ids": [
+          "S1"
+        ],
+        "explanation": "Попытка вызвать метод print() у объекта типа int, который не является классом. Выражение: object.print().",
+        "missing_context": "Что такое метод print() и в каком классе он определён?",
+        "suggestion": "Замените display(12) на display(some_object), где some_object — объект класса с методом print()."
+      }
+    },
+    {
+      "id": "standard_library_template",
+      "group": "G1",
+      "exit": 0,
+      "target": 7,
+      "lines": [
+        7
+      ],
+      "seconds": 9.873,
+      "cli_peak_kib": 12852,
+      "model_ms": 9847,
+      "answer": {
+        "evidence_ids": [
+          "S1"
+        ],
+        "explanation": "Выражение `auto copy = owners;` пытается скопировать `std::vector<std::unique_ptr<int>>`, что невозможно из-за несопоставимых типов при копировании `unique_ptr`.",
+        "missing_context": "Что означает `copy` в контексте использования `vector`?",
+        "suggestion": "Замените `auto copy = owners;` на `auto copy = owners;` — но это не работает, так как `unique_ptr` не копируются. Используйте `std::move` или перепишите логику копирования."
+      }
+    }
+  ]
+}
