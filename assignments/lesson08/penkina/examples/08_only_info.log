@@ -1,0 +1,3 @@
+2026-12-15 20:00:01 [INFO] [Server] Listening on 127.0.0.1:8080
+2026-12-15 20:00:02 [INFO] [Health] Status healthy
+2026-12-15 20:00:03 [INFO] [Server] Graceful shutdown completed
