@@ -1,0 +1,3 @@
+2026-12-15 18:00:01 [INFO] [Worker] Batch job #42 started
+2026-12-15 18:00:15 [WARN] [Memory] Heap usage reached 94% (1810 MB / 1920 MB)
+2026-12-15 18:00:19 [FATAL] [Worker] std::bad_alloc during image buffer allocation

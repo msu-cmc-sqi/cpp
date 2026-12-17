@@ -1,0 +1,5 @@
+2026-12-15 14:00:01 [INFO] [Server] Service started on port 8080
+2026-12-15 14:00:10 [WARN] [DB] Slow query detected (2400 ms)
+2026-12-15 14:00:12 [ERROR] [DB] Connection refused to 127.0.0.1:5432
+2026-12-15 14:00:12 [ERROR] [DB] Connection refused to 127.0.0.1:5432
+2026-12-15 14:00:13 [FATAL] [App] Stopping service due to lost database connection
