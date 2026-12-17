@@ -1,0 +1,8 @@
+build/
+models/
+bin/
+*.gguf
+config.json
+report.md
+.vscode/
+.idea/

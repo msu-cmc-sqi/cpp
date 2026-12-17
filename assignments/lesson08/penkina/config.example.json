@@ -1,0 +1,8 @@
+{
+  "llm_host": "127.0.0.1",
+  "llm_port": 8080,
+  "timeout_sec": 60,
+  "min_level": "WARN",
+  "max_groups": 5,
+  "context_lines": 1
+}
