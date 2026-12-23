@@ -1,0 +1,7 @@
+{
+  "server_url": "http://127.0.0",
+  "default_budget_rub": 300,
+  "recipes_path": "examples/recipes.json",
+  "pantry_path": "examples/pantry.json",
+  "output_path": "plan.md"
+}

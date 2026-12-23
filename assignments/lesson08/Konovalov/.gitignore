@@ -1,0 +1,6 @@
+build/
+eval_outputs/
+plan.md
+*.gguf
+.vscode/
+.idea/

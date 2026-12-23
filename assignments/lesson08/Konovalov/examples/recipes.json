@@ -1,0 +1,104 @@
+[
+  {
+    "id": "buckwheat_mushrooms",
+    "title": "Гречка с жареными шампиньонами и луком",
+    "category": "обед",
+    "cook_minutes": 25,
+    "portions": 2,
+    "ingredients": [
+      {"name": "гречка", "amount_g": 200, "price_rub": 24},
+      {"name": "шампиньоны", "amount_g": 250, "price_rub": 95},
+      {"name": "лук", "amount_g": 100, "price_rub": 8},
+      {"name": "масло растительное", "amount_g": 20, "price_rub": 5}
+    ]
+  },
+  {
+    "id": "pasta_tuna",
+    "title": "Макароны с консервированным тунцом",
+    "category": "ужин",
+    "cook_minutes": 15,
+    "portions": 2,
+    "ingredients": [
+      {"name": "макароны", "amount_g": 250, "price_rub": 35},
+      {"name": "тунец консервированный", "amount_g": 185, "price_rub": 160},
+      {"name": "чеснок", "amount_g": 10, "price_rub": 5},
+      {"name": "масло растительное", "amount_g": 15, "price_rub": 4}
+    ]
+  },
+  {
+    "id": "egg_fried_rice",
+    "title": "Жареный рис с яйцом и зелёным горошком",
+    "category": "ужин",
+    "cook_minutes": 20,
+    "portions": 2,
+    "ingredients": [
+      {"name": "рис", "amount_g": 200, "price_rub": 28},
+      {"name": "яйца", "amount_g": 120, "price_rub": 30},
+      {"name": "горошек консервированный", "amount_g": 150, "price_rub": 55},
+      {"name": "соевый соус", "amount_g": 30, "price_rub": 15}
+    ]
+  },
+  {
+    "id": "oatmeal_banana",
+    "title": "Овсяная каша на молоке с бананом",
+    "category": "завтрак",
+    "cook_minutes": 10,
+    "portions": 1,
+    "ingredients": [
+      {"name": "овсянка", "amount_g": 80, "price_rub": 12},
+      {"name": "молоко", "amount_g": 250, "price_rub": 25},
+      {"name": "банан", "amount_g": 150, "price_rub": 22}
+    ]
+  },
+  {
+    "id": "chicken_rice_bowl",
+    "title": "Куриное филе с рисом и морковью",
+    "category": "обед",
+    "cook_minutes": 35,
+    "portions": 2,
+    "ingredients": [
+      {"name": "куриное филе", "amount_g": 300, "price_rub": 135},
+      {"name": "рис", "amount_g": 200, "price_rub": 28},
+      {"name": "морковь", "amount_g": 100, "price_rub": 7},
+      {"name": "лук", "amount_g": 80, "price_rub": 6}
+    ]
+  },
+  {
+    "id": "omelette_cheese",
+    "title": "Сырный омлет с помидорами",
+    "category": "завтрак",
+    "cook_minutes": 12,
+    "portions": 1,
+    "ingredients": [
+      {"name": "яйца", "amount_g": 180, "price_rub": 45},
+      {"name": "молоко", "amount_g": 100, "price_rub": 10},
+      {"name": "сыр", "amount_g": 50, "price_rub": 45},
+      {"name": "помидоры", "amount_g": 100, "price_rub": 30}
+    ]
+  },
+  {
+    "id": "potato_herring",
+    "title": "Отварной картофель с яйцом и маслом",
+    "category": "ужин",
+    "cook_minutes": 25,
+    "portions": 2,
+    "ingredients": [
+      {"name": "картофель", "amount_g": 500, "price_rub": 30},
+      {"name": "яйца", "amount_g": 120, "price_rub": 30},
+      {"name": "масло сливочное", "amount_g": 30, "price_rub": 28}
+    ]
+  },
+  {
+    "id": "lentil_soup",
+    "title": "Крем-суп из красной чечевицы",
+    "category": "обед",
+    "cook_minutes": 30,
+    "portions": 3,
+    "ingredients": [
+      {"name": "чечевица", "amount_g": 250, "price_rub": 55},
+      {"name": "морковь", "amount_g": 120, "price_rub": 9},
+      {"name": "лук", "amount_g": 100, "price_rub": 8},
+      {"name": "картофель", "amount_g": 200, "price_rub": 12}
+    ]
+  }
+]
